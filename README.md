@@ -2,7 +2,7 @@
 
 Moteur de recherche de sets de briques pour adultes, LEGO officiel et marques alternatives (Mould King, Reobrix, CaDA, JIE STAR, Cobi…) : catalogue des boutiques tenu à jour chaque jour, prix de la sélection relus chaque heure, historique des prix, meilleur prix port compris, filtres par thème, marque, type de briques, prix et taille, tests indépendants, sélection de cadeaux partagée.
 
-Ce que le Carnet fait de plus que les services existants (mesure du 23/11/2026) : `docs/comparison-existing.md` (en anglais). Annuaire des ressources du monde de la brique : [actarus314/awesome-lego](https://github.com/actarus314/awesome-lego).
+Ce que le Carnet fait de plus que les services existants (mesure du 23/11/2026) : `docs/comparison-existing.md` (en anglais). Annuaire des ressources du monde de la brique : [bowler-hats/awesome-lego](https://github.com/bowler-hats/awesome-lego).
 
 Deux façons de l'utiliser :
 
@@ -13,7 +13,7 @@ Deux façons de l'utiliser :
 | Sélection | gardée dans le navigateur, copier-coller pour la transmettre | partagée entre les comptes, achats masqués aux comptes choisis |
 | Ajout par lien | nom deviné depuis l'adresse | nom, prix, photo et pièces lus sur la page |
 
-La page autonome est jointe à chaque [version](https://github.com/actarus314/lego/releases).
+La page autonome est jointe à chaque [version](https://github.com/bowler-hats/lego/releases).
 
 ## Service
 
@@ -56,7 +56,7 @@ Le conteneur [signal-cli-rest-api](https://github.com/bbernhard/signal-cli-rest-
 2. Depuis un poste du réseau, tunnel vers l'API (ouverte sur 127.0.0.1 seulement) : `ssh -L <port>:127.0.0.1:<port> <hôte>`, `<port>` étant `PORT_SIGNAL` (8081 par défaut), puis ouvrir `http://127.0.0.1:<port>/v1/qrcodelink?device_name=Carnet%20de%20briques`.
 3. Dans Signal sur le téléphone : Réglages, Appareils reliés, « + », scanner le QR code.
 4. Créer le groupe dans Signal, puis relever son identifiant (numéro de `SIGNAL_NUMERO`) : `curl -sS http://127.0.0.1:<port>/v1/groups/+33… | python3 -c 'import json,sys; [print(g["name"], g["id"], sep="  ") for g in json.load(sys.stdin)]'` (un groupe par ligne : nom, puis identifiant `group.…` ; si le groupe manque, relancer après `curl -sS http://127.0.0.1:<port>/v1/receive/+33…`).
-5. Dans `ALERTES`, le groupe pour chaque compte : `julie=signal:group.…;romain=signal:group.…,courriel:…`. Une même destination ne reçoit chaque message qu'une fois. Redéployer.
+5. Dans `ALERTES`, le groupe pour chaque compte : `alice=signal:group.…;bob=signal:group.…,courriel:…`. Une même destination ne reçoit chaque message qu'une fois. Redéployer.
 6. « Envoyer un essai » dans la vue Synchronisation.
 
 Signal retire un appareil relié resté 30 jours sans connexion : le conteneur relève les messages toutes les 6 heures, comme le protocole le demande, ce qui le garde actif. Si le téléphone refuse la liaison (« appareil obsolète »), l'image stable est trop ancienne : mettre `SIGNAL_IMAGE_TAG` sur une construction récente de l'image (signal-cli 0.14.10 ou plus récent).

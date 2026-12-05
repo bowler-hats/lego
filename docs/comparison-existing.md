@@ -1,6 +1,6 @@
 # Comparison with existing services
 
-Measured on 23/11/2026. Directory of the brick world: [actarus314/awesome-lego](https://github.com/actarus314/awesome-lego).
+Measured on 23/11/2026. Directory of the brick world: [bowler-hats/awesome-lego](https://github.com/bowler-hats/awesome-lego).
 
 **Question.** Do one or two existing sites already do everything the Carnet de briques aims to do? If so, development stops.
 

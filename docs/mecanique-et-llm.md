@@ -1,14 +1,14 @@
 # Mécanique ou LLM : qui fait quoi
 
-État de la v3.21.0 (23/11/2026). Ce document est tenu à jour à chaque version : un contrôle automatique du dépôt échoue si un fichier de données n'y est pas classé, ou si la version ci-dessus n'est pas celle du dépôt.
+État de la v3.21.1 (05/12/2026). Ce document est tenu à jour à chaque version : un contrôle automatique du dépôt échoue si un fichier de données n'y est pas classé, ou si la version ci-dessus n'est pas celle du dépôt.
 
 **Le service n'appelle aucun LLM** (aucune clé, aucun appel vers un service d'intelligence artificielle). Tout ce qu'il calcule, il le calcule par script : sur les mêmes données lues, le même calcul. Les LLM sont intervenus en amont, hors du service, pour produire une partie des données qu'il applique. Ces données sont figées : elles ne changent qu'à une nouvelle passe, faite à la demande dans une conversation.
 
 | Origine | Qui | Quand | Fiabilité |
 |---|---|---|---|
 | **Mécanique** | le service ou la page, par script | en continu (chaque heure, chaque jour, à la demande) | celle de la source lue et de la règle ; les règles du service sont vérifiées par les tests du dépôt |
-| **LLM** | Claude (Sonnet ou Opus selon la passe), une fois Perplexity, dans une conversation avec Romain | une fois, à une date donnée | celle du modèle : erreurs possibles, contrôlées par échantillon |
-| **Écrit à la main** | Romain (compte administrateur), ou Claude pour quelques règles et valeurs | quand c'est décidé | fait foi tant que ce n'est pas revu |
+| **LLM** | Claude (Sonnet ou Opus selon la passe), une fois Perplexity, dans une conversation avec le mainteneur | une fois, à une date donnée | celle du modèle : erreurs possibles, contrôlées par échantillon |
+| **Écrit à la main** | le mainteneur (compte administrateur), ou Claude pour quelques règles et valeurs | quand c'est décidé | fait foi tant que ce n'est pas revu |
 
 Dates, modèles et contrôles des passes LLM : relevés du projet (CHANGELOG, notes en tête des fichiers, document de contexte du projet).
 
@@ -63,8 +63,8 @@ Fichiers de `data/` sans part LLM : `meta.json` (date du relevé d'origine) et `
 
 | Donnée | Qui, où |
 |---|---|
-| Type de briques imposé depuis la fiche | Romain, compte de `ADMINS` (`corrections_locales.json` du dossier de données) |
-| Sélection et achats ; réglages des alertes | Romain et Julie, page Sélection ; Romain, `.env` |
+| Type de briques imposé depuis la fiche | un compte de `ADMINS` (`corrections_locales.json` du dossier de données) |
+| Sélection et achats ; réglages des alertes | chaque compte (`UTILISATEURS`), page Sélection ; l'administrateur, `.env` |
 | Règles du tri : liste des marques, mots qui excluent un lot ou une pièce détachée, étiquettes des boutiques | code (`app/normalise.py`), écrit par Claude, mesuré sur les étiquettes des boutiques |
 | Mots de la lecture des dimensions : noms et mots d'axe, mots de liaison, verbes de mesure, pièces et objets joints, mots du modèle | code (`app/cotes.py` ; `app/cotes_v320.py`, figé), écrit par Claude, mesuré sur les descriptions des boutiques et de LEGO officiel du 23/11/2026 (étalon de `tests/test_carnet.py`, classe `Cotes`) |
 | Paliers de prix et de taille (40 et 60 cm), liste des pays européens | page (`web/index.html`) |

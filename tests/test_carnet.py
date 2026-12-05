@@ -448,25 +448,25 @@ class AlertesSelection(unittest.TestCase):
         from app.index import Index
         from app.sources import shopify
         env = os.environ.get("ALERTES")
-        os.environ["ALERTES"] = "julie=courriel:julie@exemple.fr;romain=courriel:romain@exemple.fr,signal:+33600000000"
+        os.environ["ALERTES"] = "alice=courriel:alice@exemple.fr;bob=courriel:bob@exemple.fr,signal:+33600000000"
         try:
-            self.assertEqual(al.destinataires()["romain"], [("courriel", "romain@exemple.fr"), ("signal", "+33600000000")])
+            self.assertEqual(al.destinataires()["bob"], [("courriel", "bob@exemple.fr"), ("signal", "+33600000000")])
             with tempfile.TemporaryDirectory() as tmp:
                 i, d = Index(Path(tmp)), Depot(Path(tmp))
                 o = shopify.offre(PRODUIT_KBS, SOURCE_KBS)
                 i.enregistrer("kbs", [o])
-                d.enregistrer("a1", {"url": o["url"] + "/", "nom": "Pirate Ship", "prix": 184.95, "statut": "retenu"}, "julie")
-                d.enregistrer("a2", {"url": o["url"], "nom": "Déjà acheté", "prix": 184.95, "statut": "achete"}, "julie")
+                d.enregistrer("a1", {"url": o["url"] + "/", "nom": "Pirate Ship", "prix": 184.95, "statut": "retenu"}, "alice")
+                d.enregistrer("a2", {"url": o["url"], "nom": "Déjà acheté", "prix": 184.95, "statut": "achete"}, "alice")
                 A = al.Alertes(Path(tmp), i, d, lambda: ["kbs"])
                 envois = []
                 self.assertEqual(A.verifier(lambda *a: envois.append(a)), {}, "premier passage : référence, sans alerte")
                 i.enregistrer("kbs", [{**o, "prix": 150.0}])
                 r = A.verifier(lambda *a: envois.append(a))
-                self.assertEqual(sorted(r), ["julie", "romain"])
+                self.assertEqual(sorted(r), ["alice", "bob"])
                 self.assertEqual(len(envois), 2)
                 self.assertIn("Pirate Ship : 154.95 € chez KBS, au lieu de 189.90 €", envois[0][2])
                 self.assertNotIn("Déjà acheté", envois[0][2])
-                os.environ["ALERTES"] = "julie=signal:group.abc==;romain=signal:group.abc==,courriel:r@exemple.fr"
+                os.environ["ALERTES"] = "alice=signal:group.abc==;bob=signal:group.abc==,courriel:r@exemple.fr"
                 vus = []
                 al.CANAUX["signal"], vieux = (lambda adr, *_: vus.append(adr)), al.CANAUX["signal"]
                 al.CANAUX["courriel"], vieuxc = (lambda adr, *_: vus.append(adr)), al.CANAUX["courriel"]
@@ -494,12 +494,12 @@ class AlertesSelection(unittest.TestCase):
             os.environ["RELEVE_HEURES"] = ""
             self.assertEqual(reglage("RELEVE_HEURES", "24"), "24", "ligne vide du .env = valeur par défaut")
             self.assertEqual(al.reglages_manquants(), [], "sans alerte, rien d'obligatoire")
-            os.environ["ALERTES"] = "romain=courriel:r@exemple.fr,signal:group.abc,pigeon:x"
+            os.environ["ALERTES"] = "bob=courriel:r@exemple.fr,signal:group.abc,pigeon:x"
             m = al.reglages_manquants()
             self.assertIn("SMTP_HOTE (canal courriel)", m)
             self.assertIn("SIGNAL_NUMERO (canal signal)", m)
             self.assertIn("canal inconnu dans ALERTES : pigeon", m)
-            os.environ.update(ALERTES="romain=signal:group.abc", SIGNAL_NUMERO="+33600000000")
+            os.environ.update(ALERTES="bob=signal:group.abc", SIGNAL_NUMERO="+33600000000")
             self.assertEqual(al.reglages_manquants(), [])
         finally:
             for k, v in vieux.items():

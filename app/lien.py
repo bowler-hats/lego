@@ -34,7 +34,7 @@ PORTS = (80, 443)  # ports web standard : une boutique n'en emploie pas d'autre
 # photo affichable sur un autre site ; version de la page (requête conditionnelle) ; serveur et protection
 # anti-robot, pour dire la cause exacte d'un refus
 ENTETES_LUS = ("Cross-Origin-Resource-Policy", "ETag", "Server", "cf-mitigated", "Powered-By")
-AGENT = "carnet-briques (+https://github.com/actarus314/lego)"
+AGENT = "carnet-briques (+https://github.com/bowler-hats/lego)"
 
 # Débit par site, commun à tout le service (synchronisation, sélection, photos, logos, boutiques, occasion,
 # tests) : chaque module a sa pause, mais deux modules qui passent en même temps sur une même boutique
