@@ -2,7 +2,7 @@
 
 Moteur de recherche de sets de briques pour adultes, LEGO officiel et marques alternatives (Mould King, Reobrix, CaDA, JIE STAR, Cobi…) : catalogue des boutiques tenu à jour chaque jour, prix de la sélection relus chaque heure, historique des prix, meilleur prix port compris, filtres par thème, marque, type de briques, prix et taille, tests indépendants, sélection de cadeaux partagée.
 
-Ce que le Carnet fait de plus que les services existants (mesure du 23/11/2026) : `docs/comparison-existing.md` (en anglais). Annuaire des ressources du monde de la brique : [actarus314/awesome-lego](https://github.com/actarus314/awesome-lego).
+Ce que le Carnet fait de plus que les services existants (mesure du 23/11/2026) : `docs/comparison-existing.md` (en anglais). Annuaire des ressources du monde de la brique : [bowler-hats/awesome-lego](https://github.com/bowler-hats/awesome-lego).
 
 Deux façons de l'utiliser :
 
@@ -13,7 +13,7 @@ Deux façons de l'utiliser :
 | Sélection | gardée dans le navigateur, copier-coller pour la transmettre | partagée entre les comptes, achats masqués aux comptes choisis |
 | Ajout par lien | nom deviné depuis l'adresse | nom, prix, photo et pièces lus sur la page |
 
-La page autonome est jointe à chaque [version](https://github.com/actarus314/lego/releases).
+La page autonome est jointe à chaque [version](https://github.com/bowler-hats/lego/releases).
 
 ## Service
 

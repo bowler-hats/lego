@@ -4,7 +4,7 @@ FROM python:3.15-slim@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87
 ARG VERSION_APP=dev
 LABEL org.opencontainers.image.title="Carnet de briques" \
       org.opencontainers.image.description="Choix de sets de briques pour adultes : catalogue, relevé des prix, sélection partagée" \
-      org.opencontainers.image.source="https://github.com/actarus314/lego" \
+      org.opencontainers.image.source="https://github.com/bowler-hats/lego" \
       org.opencontainers.image.licenses="AGPL-3.0-only"
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \

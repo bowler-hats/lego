@@ -1,5 +1,9 @@
 # v3.x — Moteur de recherche : catalogues des boutiques et LEGO officiel tenus à jour en continu, meilleur prix, filtres toujours visibles, vues aux conventions communes.
 
+## v3.21.1
+- Dépôt transféré à l'organisation bowler-hats : adresse du code source (pied de page, `User-Agent` des relevés, étiquette `org.opencontainers.image.source` de l'image), lien des versions et annuaire awesome-lego pointent vers `github.com/bowler-hats`. Les anciennes adresses `github.com/actarus314/…` redirigent.
+- Cette version est la première image publiée sous `ghcr.io/bowler-hats/lego` ; `compose.yaml`, `.env.example`, le README et `app/motdepasse.py` citent encore `ghcr.io/actarus314/lego` (versions jusqu'à 3.21.0 ; son étiquette `latest` reste sur 3.21.0), remplacée dans une version suivante une fois la nouvelle image vérifiée publique : d'ici là, un déploiement qui tire l'ancienne image reste en 3.21.0.
+
 ## v3.21.0
 - Dimensions, lecture des cotes refaite (`app/cotes.py` ; demandé par Romain le 23/11/2026 à 10 h 30 : « une méthode plus efficace et évidemment sans régression » ; construction choisie par Romain à 15 h 56) :
   - Le texte est coupé en propositions (phrase, « ; », « / », point de liste) puis en mots ; chaque cote est rattachée à son axe par le nom d'axe qui la précède ou le mot d'axe qui la suit. Un nom d'axe entre deux cotes suit l'ordre de la proposition (« Length 45 cm Width 20 cm » : étiquette d'abord ; « 128 cm Height 134 cm » : cote d'abord), « : » ou « of » le rattachant sinon à la cote suivante. Un verbe de mesure donne une cote (« measured about 40 cm by 25.6 cm », « Overall 40 cm »), un verbe de hauteur une hauteur (« At a towering 63cm », « tall at 50 cm »).
