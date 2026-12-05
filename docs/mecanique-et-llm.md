@@ -7,8 +7,8 @@
 | Origine | Qui | Quand | Fiabilité |
 |---|---|---|---|
 | **Mécanique** | le service ou la page, par script | en continu (chaque heure, chaque jour, à la demande) | celle de la source lue et de la règle ; les règles du service sont vérifiées par les tests du dépôt |
-| **LLM** | Claude (Sonnet ou Opus selon la passe), une fois Perplexity, dans une conversation avec Romain | une fois, à une date donnée | celle du modèle : erreurs possibles, contrôlées par échantillon |
-| **Écrit à la main** | Romain (compte administrateur), ou Claude pour quelques règles et valeurs | quand c'est décidé | fait foi tant que ce n'est pas revu |
+| **LLM** | Claude (Sonnet ou Opus selon la passe), une fois Perplexity, dans une conversation avec le mainteneur | une fois, à une date donnée | celle du modèle : erreurs possibles, contrôlées par échantillon |
+| **Écrit à la main** | le mainteneur (compte administrateur), ou Claude pour quelques règles et valeurs | quand c'est décidé | fait foi tant que ce n'est pas revu |
 
 Dates, modèles et contrôles des passes LLM : relevés du projet (CHANGELOG, notes en tête des fichiers, document de contexte du projet).
 
@@ -63,8 +63,8 @@ Fichiers de `data/` sans part LLM : `meta.json` (date du relevé d'origine) et `
 
 | Donnée | Qui, où |
 |---|---|
-| Type de briques imposé depuis la fiche | Romain, compte de `ADMINS` (`corrections_locales.json` du dossier de données) |
-| Sélection et achats ; réglages des alertes | Romain et Julie, page Sélection ; Romain, `.env` |
+| Type de briques imposé depuis la fiche | un compte de `ADMINS` (`corrections_locales.json` du dossier de données) |
+| Sélection et achats ; réglages des alertes | chaque compte (`UTILISATEURS`), page Sélection ; l'administrateur, `.env` |
 | Règles du tri : liste des marques, mots qui excluent un lot ou une pièce détachée, étiquettes des boutiques | code (`app/normalise.py`), écrit par Claude, mesuré sur les étiquettes des boutiques |
 | Mots de la lecture des dimensions : noms et mots d'axe, mots de liaison, verbes de mesure, pièces et objets joints, mots du modèle | code (`app/cotes.py` ; `app/cotes_v320.py`, figé), écrit par Claude, mesuré sur les descriptions des boutiques et de LEGO officiel du 23/11/2026 (étalon de `tests/test_carnet.py`, classe `Cotes`) |
 | Paliers de prix et de taille (40 et 60 cm), liste des pays européens | page (`web/index.html`) |

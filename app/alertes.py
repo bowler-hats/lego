@@ -4,7 +4,7 @@ l'adresse de l'offre choisie) est comparé au dernier état connu ; les changeme
 message par compte, par les canaux de la variable ALERTES. Un produit « Acheté » ne déclenche rien.
 
 ALERTES : comptes séparés par « ; », canaux par « , » :
-    julie=courriel:julie@exemple.fr;romain=courriel:romain@exemple.fr
+    alice=courriel:alice@exemple.fr;bob=courriel:bob@exemple.fr
 Un groupe Signal s'écrit « signal:group.… » ; une même destination citée par deux comptes ne reçoit
 le message qu'une fois.
 Envoi des courriels : variables SMTP_HOTE, SMTP_PORT, SMTP_SECURITE (starttls, ssl ou aucune),
