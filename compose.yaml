@@ -3,7 +3,7 @@
 # que si elle fonctionne telle quelle.
 services:
   carnet-briques:
-    image: ghcr.io/actarus314/lego:${IMAGE_TAG:-latest}
+    image: ghcr.io/bowler-hats/lego:${IMAGE_TAG:-latest}
     container_name: ${NOM_CONTENEUR:-carnet-briques}
     restart: unless-stopped
     ports:

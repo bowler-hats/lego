@@ -1,6 +1,6 @@
 """Calcule l'empreinte d'un mot de passe pour la variable UTILISATEURS.
 
-    docker run --rm -it ghcr.io/actarus314/lego python -m app.motdepasse
+    docker run --rm -it ghcr.io/bowler-hats/lego python -m app.motdepasse
 """
 import getpass
 import sys

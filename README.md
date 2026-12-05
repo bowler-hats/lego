@@ -17,12 +17,12 @@ La page autonome est jointe à chaque [version](https://github.com/bowler-hats/l
 
 ## Service
 
-Image : `ghcr.io/actarus314/lego` (amd64 et arm64), publiée à chaque nouvelle version.
+Image : `ghcr.io/bowler-hats/lego` (amd64 et arm64), publiée à chaque nouvelle version.
 
 1. Récupérer `compose.yaml` et `.env.example` (dépôt ou version), copier `.env.example` en `.env`.
 2. Créer une empreinte par compte et la reporter dans `UTILISATEURS` (`nom=empreinte;nom2=empreinte2`) :
    ```sh
-   docker run --rm -it ghcr.io/actarus314/lego python -m app.motdepasse
+   docker run --rm -it ghcr.io/bowler-hats/lego python -m app.motdepasse
    ```
 3. `docker compose up -d`, puis ouvrir `http://<hôte>:<PORT_HOTE>`.
 
