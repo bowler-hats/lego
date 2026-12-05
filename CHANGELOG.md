@@ -1,5 +1,9 @@
 # v3.x — Moteur de recherche : catalogues des boutiques et LEGO officiel tenus à jour en continu, meilleur prix, filtres toujours visibles, vues aux conventions communes.
 
+## v3.21.2
+- Image : `compose.yaml`, `.env.example`, le README et `app/motdepasse.py` citent `ghcr.io/bowler-hats/lego`, publiée et publique depuis la v3.21.1 (amd64 et arm64). Un déploiement existant qui tire encore `ghcr.io/actarus314/lego` y reste en 3.21.0 : remplacer l'image par `ghcr.io/bowler-hats/lego` pour recevoir les versions suivantes.
+- Sous `ghcr.io/bowler-hats/lego`, seules les versions 3.21.1 et suivantes existent : un `IMAGE_TAG` figé plus tôt passe à 3.21 ou plus, ou est retiré ; une version antérieure se tire sous l'ancien nom. Exemple de `.env.example` mis à jour (3.21 au lieu de 3.7). Le commentaire du workflow Publication cite encore l'ancien nom, sans effet sur la publication.
+
 ## v3.21.1
 - Dépôt transféré à l'organisation bowler-hats : adresse du code source (pied de page, `User-Agent` des relevés, étiquette `org.opencontainers.image.source` de l'image), lien des versions et annuaire awesome-lego pointent vers `github.com/bowler-hats`. Les anciennes adresses `github.com/actarus314/…` redirigent.
 - Cette version est la première image publiée sous `ghcr.io/bowler-hats/lego` ; `compose.yaml`, `.env.example`, le README, `app/motdepasse.py` et le commentaire du workflow Publication citent encore `ghcr.io/actarus314/lego` (versions jusqu'à 3.21.0 ; son étiquette `latest` reste sur 3.21.0), remplacée dans une version suivante une fois la nouvelle image vérifiée publique : d'ici là, un déploiement qui tire l'ancienne image reste en 3.21.0.
