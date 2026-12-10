@@ -26,6 +26,7 @@ Catalogue de sets de construction (LEGO et marques compatibles) avec relevé des
 - Publication par les workflows partagés de bowler-hats/.github (image avec SBOM, provenance et attestation, branche `deploy`, Trivy hebdomadaire) : droits `id-token` et `attestations`, donc PR sensible, au mot du mainteneur (LG-1, 10/12/2026). Un seul artefact pour la version et la livraison : deliver.sh ignore les fichiers en plus, version-release.sh joint tous les fichiers du dossier.
 
 ## Pièges
+- Le premier passage de `release.yml` (PR #12, 10/12/2026) n'a pas démarré : le job `deliver` n'accordait pas `contents: write` au réutilisable (« The nested job 'deliver' is requesting 'contents: write', but is only allowed 'contents: none' »). Ni actionlint, ni zizmor, ni la garde, ni deux relectures ne l'ont vu : comparer les droits de chaque appel à ceux des jobs appelés (script décrit dans la PR #13) avant de pousser un workflow qui appelle un réutilisable.
 - Docker Hub répond 429 à la VM : l'empreinte d'une étiquette se lit par `https://hub.docker.com/v2/repositories/<image>/tags/<étiquette>` (champ `digest`) ou par mirror.gcr.io (même index pour signal-cli 0.101, 10/12/2026).
 - Une version GitHub en brouillon est invisible à un jeton `contents: read` (« release not found ») : seul le job qui a `contents: write` lit l'état d'un brouillon (PR #10, 10/12/2026).
 - Les PR Renovate #6 et #7 (empreintes de `docker/dockerfile` et `python:3.15-slim`) sont fusionnées sans version : l'image publiée v3.21.3 garde les anciennes bases, la v3.21.4 (LG-1) les prend (10/12/2026).

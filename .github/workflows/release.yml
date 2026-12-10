@@ -82,3 +82,5 @@ jobs:
       # Image overrides (a rollback only), the Signal profile (an optional channel) and AUTH_DESACTIVEE (a switch
       # whose name dotenv.py takes for a secret's) stay commented: the compose's defaults apply.
       keep-commented: IMAGE_TAG SIGNAL_IMAGE_TAG COMPOSE_PROFILES AUTH_DESACTIVEE
+    permissions:
+      contents: write # the deploy branch
