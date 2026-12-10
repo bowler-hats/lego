@@ -1,5 +1,8 @@
 # v3.x — Moteur de recherche : catalogues des boutiques et LEGO officiel tenus à jour en continu, meilleur prix, filtres toujours visibles, vues aux conventions communes.
 
+## v3.21.3
+- Publication (sans changement de l'application) : le workflow construit l'image, la page autonome et les fichiers joints dans un job sans droit d'écriture, puis un job séparé, sans checkout, publie l'archive de l'image (index amd64 et arm64 avec ses attestations, mêmes étiquettes X.Y.Z, X.Y et `latest`) et la version GitHub, créée en brouillon, complétée de ses fichiers puis publiée, ce qui pose l'étiquette ; un brouillon laissé par un passage interrompu est repris par le suivant. Image de QEMU épinglée par empreinte et suivie par Renovate (au lieu de `tonistiigi/binfmt:latest`), job `check` dans les vérifications (seul check à exiger, échoue si un job n'a pas réussi), jobs renommés pour qu'aucun nom ne se répète, et le README demande une PR pour tout changement au lieu d'une poussée sur `main` ; le commentaire du workflow cite enfin `ghcr.io/bowler-hats/lego`.
+
 ## v3.21.2
 - Image : `compose.yaml`, `.env.example`, le README et `app/motdepasse.py` citent `ghcr.io/bowler-hats/lego`, publiée et publique depuis la v3.21.1 (amd64 et arm64). Un déploiement existant qui tire encore `ghcr.io/actarus314/lego` y reste en 3.21.0 : remplacer l'image par `ghcr.io/bowler-hats/lego` pour recevoir les versions suivantes.
 - Sous `ghcr.io/bowler-hats/lego`, seules les versions 3.21.1 et suivantes existent : un `IMAGE_TAG` figé plus tôt passe à 3.21 ou plus, ou est retiré ; une version antérieure se tire sous l'ancien nom. Exemple de `.env.example` mis à jour (3.21 au lieu de 3.7). Le commentaire du workflow Publication cite encore l'ancien nom, sans effet sur la publication.

@@ -28,7 +28,7 @@ jobs:
       - name: Page autonome
         run: python tools/construire.py ci dist/carnet-briques.html
 
-  image:
+  image-test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: tests
@@ -48,5 +48,22 @@ jobs:
         run: |
           docker run -d --name ci -e AUTH_DESACTIVEE=1 -e RELEVE_HEURES=0 --read-only --tmpfs /tmp \
             --cap-drop ALL --security-opt no-new-privileges -v "$RUNNER_TEMP/donnees:/donnees" -p 8080:8080 carnet-briques:ci
-          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/api/sante && exit 0; sleep 1; done
+          for _ in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/api/sante && exit 0; sleep 1; done
           docker logs ci; exit 1
+
+  # Seul check à exiger sur main : il dépend de tous les jobs, tourne toujours et échoue si l'un
+  # d'eux n'a pas réussi (GitHub compte un check exigé sauté comme réussi).
+  check:
+    if: always()
+    needs: [tests, image-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Tous les jobs ont réussi
+        env:
+          RESULTATS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Résultats : $RESULTATS"
+          for r in $RESULTATS; do
+            [ "$r" = success ] || { echo "Un job n'a pas réussi : $r"; exit 1; }
+          done
