@@ -15,15 +15,26 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "QEMU image of the publishing workflow, pinned by version and digest in a variable.",
+      "description": "Images of compose.yaml whose default tag is pinned by digest inside an override variable (${NAME_IMAGE_TAG:-tag@sha256:…}), which the docker-compose manager skips (contains-variable).",
       "managerFilePatterns": [
-        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+        "/^compose\\.yaml$/"
       ],
       "matchStrings": [
-        "BINFMT_IMAGE: (?<depName>tonistiigi/binfmt):(?<currentValue>qemu-v[0-9.]+)@(?<currentDigest>sha256:[0-9a-f]{64})"
+        "image: (?<depName>[a-z0-9][a-z0-9./_-]*):\\$\\{[A-Z][A-Z0-9_]*_IMAGE_TAG:-(?<currentValue>[A-Za-z0-9._-]+)@(?<currentDigest>sha256:[0-9a-f]{64})\\}"
       ],
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "regex:^qemu-v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "The same default of signal-cli-rest-api, shown in .env.example (tests/test_carnet.py holds both files to the same value): updated in the same pull request.",
+      "managerFilePatterns": [
+        "/^\\.env\\.example$/"
+      ],
+      "matchStrings": [
+        "\\n# SIGNAL_IMAGE_TAG=(?<currentValue>[A-Za-z0-9._-]+)@(?<currentDigest>sha256:[0-9a-f]{64})\\n"
+      ],
+      "depNameTemplate": "bbernhard/signal-cli-rest-api",
+      "datasourceTemplate": "docker"
     }
   ]
 }
