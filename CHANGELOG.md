@@ -2,6 +2,9 @@
 
 Newest version first. Each version: `## vX.Y.Z (YYYY-MM-DD)`, then two sentences.
 
+## v3.21.4 (2026-12-10)
+Publication par les workflows partagés de l'organisation : image amd64 et arm64 avec SBOM et provenance attestée, compose épinglé par empreinte sur la branche deploy, analyse Trivy chaque semaine, et image construite sur les bases Python et Dockerfile mises à jour depuis la 3.21.3 ; la page autonome, le compose et l'exemple d'environnement restent joints à chaque version. Elle remplace le workflow propre au dépôt et son fichier VERSION : le numéro vient du CHANGELOG écrit par changie, et l'image de signal-cli par défaut est épinglée par empreinte.
+
 # v3.x — Moteur de recherche : catalogues des boutiques et LEGO officiel tenus à jour en continu, meilleur prix, filtres toujours visibles, vues aux conventions communes.
 
 ## v3.21.3

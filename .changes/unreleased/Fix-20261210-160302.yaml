@@ -1,3 +1,0 @@
-kind: Fix
-body: 'Publication par les workflows partagés de l''organisation : image amd64 et arm64 avec SBOM et provenance attestée, compose épinglé par empreinte sur la branche deploy, analyse Trivy chaque semaine, et image construite sur les bases Python et Dockerfile mises à jour depuis la 3.21.3 ; la page autonome, le compose et l''exemple d''environnement restent joints à chaque version. Elle remplace le workflow propre au dépôt et son fichier VERSION : le numéro vient du CHANGELOG écrit par changie, et l''image de signal-cli par défaut est épinglée par empreinte.'
-time: 2026-12-10T16:03:02.273057648Z
