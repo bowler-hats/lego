@@ -10,7 +10,8 @@ name: Publication
 # `publish`, seul à écrire, ne fait pas de checkout : il télécharge ces artefacts et les publie.
 # La version est créée en brouillon, ses fichiers y sont joints, puis elle est publiée (ce qui
 # crée l'étiquette) : avec des versions immuables, aucun fichier ne s'ajoute après publication.
-# Un brouillon laissé par un passage interrompu est repris par le suivant (workflow_dispatch).
+# Un brouillon laissé par un passage interrompu se reprend en relançant ce passage (« Re-run
+# failed jobs », artefacts gardés 7 jours) ; un passage d'un autre commit s'arrête devant lui.
 
 on:
   push:
@@ -31,6 +32,8 @@ env:
 
 jobs:
   version:
+    # Publication depuis main seulement, même lancée à la main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -50,12 +53,18 @@ jobs:
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "VERSION hors format X.Y.Z : $version"; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
           # Un jeton en lecture ne voit pas les brouillons : un brouillon resté passe pour absent,
-          # et le job `publish` le reprend.
-          if gh release view "v$version" --json isDraft --jq '.isDraft' 2>/dev/null | grep -qx false; then
-            echo "v$version déjà publiée : rien à faire."
-            echo "publier=false" >> "$GITHUB_OUTPUT"
-          else
+          # et le job `publish` le reprend. Toute autre erreur arrête le passage.
+          if etat="$(gh release view "v$version" --json isDraft --jq '.isDraft' 2>erreur)"; then
+            if [ "$etat" = false ]; then
+              echo "v$version déjà publiée : rien à faire."
+              echo "publier=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "publier=true" >> "$GITHUB_OUTPUT"
+            fi
+          elif grep -q 'release not found' erreur; then
             echo "publier=true" >> "$GITHUB_OUTPUT"
+          else
+            cat erreur; exit 1
           fi
 
   build:
@@ -110,14 +119,14 @@ jobs:
           path: dist/version/
           if-no-files-found: error
           include-hidden-files: true
-          retention-days: 1
+          retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: image
           path: dist/image.tar
           if-no-files-found: error
           compression-level: 0
-          retention-days: 1
+          retention-days: 7
 
   publish:
     needs: [version, build]
@@ -139,7 +148,29 @@ jobs:
         with:
           name: version
           path: artefacts/version
+      - name: État de la version
+        id: etat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v="v$VERSION"
+          # Lu avant toute poussée : une version publiée ne se touche plus, et un brouillon n'est
+          # repris que par le commit qui l'a créé (sinon l'image et les fichiers viendraient d'un
+          # autre code que l'étiquette).
+          if cible="$(gh release view "$v" --json isDraft,targetCommitish --jq '"\(.isDraft) \(.targetCommitish)"' 2>erreur)"; then
+            case "$cible" in
+              "false "*) echo "$v déjà publiée : rien à faire."; echo "etat=publiee" >> "$GITHUB_OUTPUT" ;;
+              "true $GITHUB_SHA") echo "Brouillon $v repris."; echo "etat=brouillon" >> "$GITHUB_OUTPUT" ;;
+              *) echo "Le brouillon $v vise un autre commit ($cible) que $GITHUB_SHA : le supprimer, ou relancer le passage qui l'a créé."; exit 1 ;;
+            esac
+          elif grep -q 'release not found' erreur; then
+            echo "etat=absente" >> "$GITHUB_OUTPUT"
+          else
+            cat erreur; exit 1
+          fi
       - name: Image publiée (X.Y.Z, X.Y, latest)
+        if: steps.etat.outputs.etat != 'publiee'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -153,18 +184,17 @@ jobs:
           empreinte="sha256:$(skopeo inspect --raw "docker://$IMAGE:$VERSION" | sha256sum | cut -d' ' -f1)"
           { echo "### Image publiée"; echo '```'; printf '%s\n' "$IMAGE:$VERSION" "$IMAGE:${VERSION%.*}" "$IMAGE:latest" "$empreinte"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Version GitHub, en brouillon puis publiée
+        if: steps.etat.outputs.etat != 'publiee'
         env:
           GH_TOKEN: ${{ github.token }}
+          ETAT: ${{ steps.etat.outputs.etat }}
         run: |
           set -euo pipefail
           v="v$VERSION"
           fichiers=("artefacts/version/carnet-briques-$VERSION.html" artefacts/version/compose.yaml artefacts/version/.env.example)
-          etat="$(gh release view "$v" --json isDraft --jq '.isDraft' 2>/dev/null || echo absente)"
-          case "$etat" in
-            false) echo "$v déjà publiée : rien à faire."; exit 0 ;;
-            true) echo "Brouillon $v repris." ;;
-            *) gh release create "$v" --draft --target "$GITHUB_SHA" --title "$v" --notes-file artefacts/version/notes.md ;;
-          esac
+          if [ "$ETAT" = absente ]; then
+            gh release create "$v" --draft --target "$GITHUB_SHA" --title "$v" --notes-file artefacts/version/notes.md
+          fi
           gh release upload "$v" "${fichiers[@]}" --clobber
           gh release edit "$v" --draft=false --latest
           gh release view "$v" --json tagName,isDraft,assets --jq '{tagName, isDraft, assets: [.assets[].name]}'
