@@ -1,3 +1,7 @@
+# Changelog
+
+Newest version first. Each version: `## vX.Y.Z (YYYY-MM-DD)`, then two sentences.
+
 # v3.x — Moteur de recherche : catalogues des boutiques et LEGO officiel tenus à jour en continu, meilleur prix, filtres toujours visibles, vues aux conventions communes.
 
 ## v3.21.3
