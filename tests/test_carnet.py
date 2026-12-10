@@ -1,6 +1,7 @@
 import base64
 import json
 import os
+import re
 import tempfile
 import threading
 import time
@@ -1385,8 +1386,37 @@ class Documentation(unittest.TestCase):
         for table in ("BOUTIQUES", "MARQUES"):
             self.assertIn(f"const {table} = [", page)
             self.assertIn(f"`{table}`", doc)
-        version = (racine / "VERSION").read_text().strip()
-        self.assertIn(f"v{version}", doc.splitlines()[2], "version du document à jour")
+        version = version_du_changelog(racine / "CHANGELOG.md")
+        self.assertIn(version, doc.splitlines()[2].split(), "version du document à jour")
+
+    def test_version_du_changelog(self):
+        """La version du dépôt est le premier titre « ## vX.Y.Z » du CHANGELOG, daté (changie) ou non (historique)."""
+        with tempfile.TemporaryDirectory() as d:
+            chemin = Path(d) / "CHANGELOG.md"
+            chemin.write_text("# Changelog\n\n## v3.21.4 (2026-12-10)\nTexte.\n\n# v3.x — Chapitre\n\n## v3.21.3\n", "utf-8")
+            self.assertEqual(version_du_changelog(chemin), "v3.21.4")
+            chemin.write_text("# Changelog\n\n# v3.x — Chapitre\n\n## v3.21.3\n- Texte.\n", "utf-8")
+            self.assertEqual(version_du_changelog(chemin), "v3.21.3")
+
+
+class VersionAffichee(unittest.TestCase):
+    def test_sans_v(self):
+        """L'image reçoit VERSION_APP=vX.Y.Z (sortie de version-plan) : le service montre X.Y.Z, comme avant."""
+        from app.serveur import version_affichee
+        self.assertEqual(version_affichee("v3.21.4"), "3.21.4")
+        self.assertEqual(version_affichee("3.21.4"), "3.21.4")
+        self.assertEqual(version_affichee("dev"), "dev")
+        self.assertEqual(version_affichee("ci"), "ci")
+        self.assertEqual(version_affichee("v3.21"), "v3.21")
+
+
+def version_du_changelog(chemin: Path) -> str:
+    """Premier titre de version du CHANGELOG (« ## vX.Y.Z », suivi ou non d'une date) : la version du dépôt."""
+    for ligne in chemin.read_text("utf-8").splitlines():
+        m = re.fullmatch(r"## (v\d+\.\d+\.\d+)(?: \(\d{4}-\d{2}-\d{2}\))?\s*", ligne)
+        if m:
+            return m.group(1)
+    raise AssertionError(f"aucun titre « ## vX.Y.Z » dans {chemin}")
 
 
 if __name__ == "__main__":

@@ -37,7 +37,13 @@ from .donnees import Depot, dans
 from .index import Index
 from .sources.occasion import Occasion
 
-VERSION = reglage("VERSION_APP", "dev")
+
+def version_affichee(brute: str) -> str:
+    """Version montrée par le service : le build de l'image reçoit l'étiquette Git (vX.Y.Z), on affiche X.Y.Z."""
+    return brute[1:] if re.fullmatch(r"v\d+\.\d+\.\d+", brute) else brute
+
+
+VERSION = version_affichee(reglage("VERSION_APP", "dev"))
 RACINE = Path(__file__).resolve().parent.parent
 MODELE = RACINE / "web" / "index.html"
 POLICES = RACINE / "web" / "polices"

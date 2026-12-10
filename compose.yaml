@@ -55,7 +55,7 @@ services:
   # Envoi des alertes par Signal (facultatif) : actif seulement avec COMPOSE_PROFILES=signal dans le .env.
   # Appareil relié au compte Signal (voir README).
   signal:
-    image: bbernhard/signal-cli-rest-api:${SIGNAL_IMAGE_TAG:-0.101}
+    image: bbernhard/signal-cli-rest-api:${SIGNAL_IMAGE_TAG:-0.101@sha256:2cf09d66a86fdd210e42ee91662216364acc27da1163a8c44167a77ea3a6559a}
     profiles: [signal]
     container_name: ${NOM_CONTENEUR:-carnet-briques}-signal
     restart: unless-stopped

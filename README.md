@@ -17,9 +17,9 @@ La page autonome est jointe à chaque [version](https://github.com/bowler-hats/l
 
 ## Service
 
-Image : `ghcr.io/bowler-hats/lego` (amd64 et arm64), publiée à chaque nouvelle version.
+Image : `ghcr.io/bowler-hats/lego` (amd64 et arm64), publiée à chaque nouvelle version sous `X.Y.Z`, avec son SBOM et sa provenance attestée (`gh attestation verify oci://ghcr.io/bowler-hats/lego:X.Y.Z --repo bowler-hats/lego`). Les étiquettes mobiles `X.Y`, `X` et `latest` suivent la plus haute version de leur portée et ne reculent jamais (pas d'étiquette `0` pour une version 0.x) : `IMAGE_TAG=3.21` suit les correctifs de la 3.21, `latest` toutes les versions ; `IMAGE_TAG=X.Y.Z`, ou le compose joint à la version (épinglé par empreinte), fige une version.
 
-1. Récupérer `compose.yaml` et `.env.example` (dépôt ou version), copier `.env.example` en `.env`.
+1. Récupérer `compose.yaml` et `.env.example` du dépôt, ou `docker-compose.yml` et `env.example` joints à une [version](https://github.com/bowler-hats/lego/releases) (images épinglées par empreinte), et copier l'exemple en `.env`.
 2. Créer une empreinte par compte et la reporter dans `UTILISATEURS` (`nom=empreinte;nom2=empreinte2`) :
    ```sh
    docker run --rm -it ghcr.io/bowler-hats/lego python -m app.motdepasse
@@ -50,7 +50,7 @@ Chaque heure, le service compare l'état du jour de chaque produit suivi de la s
 
 #### Signal
 
-Le conteneur [signal-cli-rest-api](https://github.com/bbernhard/signal-cli-rest-api) du compose (image 0.101, durcie : système de fichiers en lecture seule, aucune capacité) est relié comme appareil secondaire d'un compte Signal existant, comme Signal Desktop, et écrit dans un groupe créé pour les alertes. Les messages partent au nom du titulaire du compte : ses autres appareils ne les notifient pas, d'où un courriel en plus pour lui. Mise en place, une fois :
+Le conteneur [signal-cli-rest-api](https://github.com/bbernhard/signal-cli-rest-api) du compose (image épinglée par étiquette et empreinte, suivie par Renovate ; durcie : système de fichiers en lecture seule, aucune capacité) est relié comme appareil secondaire d'un compte Signal existant, comme Signal Desktop, et écrit dans un groupe créé pour les alertes. Les messages partent au nom du titulaire du compte : ses autres appareils ne les notifient pas, d'où un courriel en plus pour lui. Mise en place, une fois :
 
 1. Dans le `.env` : `COMPOSE_PROFILES=signal` et `SIGNAL_NUMERO=+33…` (numéro du compte). Les clés de l'appareil relié vont dans un volume Docker ; pour un dossier de l'hôte à la place, à côté du dossier de données (que le service Carnet voit) et non dedans : `sudo mkdir -p /docker/lego/signal && sudo chown 1000:1000 /docker/lego/signal`, puis `DOSSIER_SIGNAL=/docker/lego/signal` et `DOSSIER_DONNEES=/docker/lego/donnees`. Redéployer.
 2. Depuis un poste du réseau, tunnel vers l'API (ouverte sur 127.0.0.1 seulement) : `ssh -L <port>:127.0.0.1:<port> <hôte>`, `<port>` étant `PORT_SIGNAL` (8081 par défaut), puis ouvrir `http://127.0.0.1:<port>/v1/qrcodelink?device_name=Carnet%20de%20briques`.
@@ -61,7 +61,7 @@ Le conteneur [signal-cli-rest-api](https://github.com/bbernhard/signal-cli-rest-
 
 Signal retire un appareil relié resté 30 jours sans connexion : le conteneur relève les messages toutes les 6 heures, comme le protocole le demande, ce qui le garde actif. Si le téléphone refuse la liaison (« appareil obsolète »), l'image stable est trop ancienne : mettre `SIGNAL_IMAGE_TAG` sur une construction récente de l'image (signal-cli 0.14.10 ou plus récent).
 
-Entretien : signal-cli doit suivre les changements des serveurs Signal ; mettre à jour `SIGNAL_IMAGE_TAG` au moins tous les trois mois, à chaque nouvelle version de l'image. Un envoi Signal en échec n'empêche pas les autres canaux.
+Entretien : signal-cli doit suivre les changements des serveurs Signal ; Renovate propose chaque nouvelle version de l'image (valeur par défaut du compose, publiée avec la version suivante du Carnet) ; un `SIGNAL_IMAGE_TAG` mis dans le `.env` la remplace et se met à jour à la main, au moins tous les trois mois. Un envoi Signal en échec n'empêche pas les autres canaux.
 
 ### Photos des sets
 
@@ -108,7 +108,7 @@ UTILISATEURS="essai=$(printf 'essai\nmotdepasse-essai\n' | python -m app.motdepa
 python tools/construire.py 0.0.0 dist/carnet-briques.html   # page autonome
 ```
 
-Tout changement passe par une PR vers `main`, jamais par une poussée directe. Elle se fusionne par squash une fois le check `check` vert ; une PR sensible (elle ajoute un droit, un secret ou un environnement à un workflow) attend l'accord du mainteneur. Versions : une PR qui change un chemin livré ajoute un fragment (`tools/changie.sh new --kind Fix --body "…"`) et `tools/pret.sh` y écrit le numéro calculé par [changie](https://changie.dev) avant la fusion (voir `CLAUDE.md`). La publication passe aux workflows partagés de l'organisation : d'ici là, aucune version n'est publiée. Mises à jour des dépendances : Renovate (`renovate.json`).
+Tout changement passe par une PR vers `main`, jamais par une poussée directe. Elle se fusionne par squash une fois le check `check` vert ; une PR sensible (elle ajoute un droit, un secret ou un environnement à un workflow) attend l'accord du mainteneur. Versions : une PR qui change un chemin livré ajoute un fragment (`tools/changie.sh new --kind Fix --body "…"`) et `tools/pret.sh` y écrit le numéro calculé par [changie](https://changie.dev) avant la fusion (voir `CLAUDE.md`). Après la fusion, le workflow `release` publie la version par les workflows partagés de l'organisation : l'image (`X.Y.Z`, SBOM, provenance attestée), la version GitHub avec la page autonome, le compose épinglé par empreinte et l'exemple d'environnement, puis le compose et un `.env` de valeurs recommandées sur la branche `deploy` ; le workflow `scan` passe Trivy sur l'image de la dernière version chaque semaine. Mises à jour des dépendances : Renovate (`renovate.json`).
 
 ## Licence
 
