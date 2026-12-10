@@ -18,11 +18,11 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   common:
-    uses: bowler-hats/.github/.github/workflows/common-check.yml@9874068cab439f89d311231fcd718c3bd46c2525 # v0.4.0
+    uses: bowler-hats/.github/.github/workflows/common-check.yml@06440b27ab6f935cc527b78c6ff4f3acb9f71a7a # v0.5.0
     permissions:
       contents: read
   version:
-    uses: bowler-hats/.github/.github/workflows/version-check.yml@9874068cab439f89d311231fcd718c3bd46c2525 # v0.4.0
+    uses: bowler-hats/.github/.github/workflows/version-check.yml@06440b27ab6f935cc527b78c6ff4f3acb9f71a7a # v0.5.0
     permissions:
       contents: read
   tests:
@@ -42,7 +42,7 @@ jobs:
       - name: Standalone page
         run: python tools/construire.py ci dist/carnet-briques.html
   image-build:
-    uses: bowler-hats/.github/.github/workflows/image-build.yml@9874068cab439f89d311231fcd718c3bd46c2525 # v0.4.0
+    uses: bowler-hats/.github/.github/workflows/image-build.yml@06440b27ab6f935cc527b78c6ff4f3acb9f71a7a # v0.5.0
     with:
       image: lego
       platforms: linux/amd64,linux/arm64
