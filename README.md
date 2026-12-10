@@ -17,7 +17,7 @@ La page autonome est jointe à chaque [version](https://github.com/bowler-hats/l
 
 ## Service
 
-Image : `ghcr.io/bowler-hats/lego` (amd64 et arm64), publiée à chaque nouvelle version sous l'étiquette `X.Y.Z`, avec son SBOM et sa provenance attestée (`gh attestation verify oci://ghcr.io/bowler-hats/lego:X.Y.Z --repo bowler-hats/lego`). Les étiquettes `X.Y` et `latest` restent sur 3.21.3, dernière version publiée avant les workflows partagés de l'organisation, tant que ceux-ci ne les publient pas : `IMAGE_TAG=X.Y.Z` dans le `.env`, ou le compose joint à la version, pour une version plus récente.
+Image : `ghcr.io/bowler-hats/lego` (amd64 et arm64), publiée à chaque nouvelle version sous `X.Y.Z`, avec son SBOM et sa provenance attestée (`gh attestation verify oci://ghcr.io/bowler-hats/lego:X.Y.Z --repo bowler-hats/lego`). Les étiquettes mobiles `X.Y`, `X` et `latest` suivent la plus haute version de leur portée et ne reculent jamais (pas d'étiquette `0` pour une version 0.x) : `IMAGE_TAG=3.21` suit les correctifs de la 3.21, `latest` toutes les versions ; `IMAGE_TAG=X.Y.Z`, ou le compose joint à la version (épinglé par empreinte), fige une version.
 
 1. Récupérer `compose.yaml` et `.env.example` du dépôt, ou `docker-compose.yml` et `env.example` joints à une [version](https://github.com/bowler-hats/lego/releases) (images épinglées par empreinte), et copier l'exemple en `.env`.
 2. Créer une empreinte par compte et la reporter dans `UTILISATEURS` (`nom=empreinte;nom2=empreinte2`) :

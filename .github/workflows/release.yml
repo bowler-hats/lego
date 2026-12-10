@@ -17,13 +17,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   plan:
-    uses: bowler-hats/.github/.github/workflows/version-plan.yml@2ff8c34be34380fa53a81b50a1a45c88465cec3a # v0.2.1
+    uses: bowler-hats/.github/.github/workflows/version-plan.yml@9874068cab439f89d311231fcd718c3bd46c2525 # v0.4.0
     permissions:
       contents: read
   image:
     needs: plan
     if: needs.plan.outputs.new == 'true'
-    uses: bowler-hats/.github/.github/workflows/image.yml@2ff8c34be34380fa53a81b50a1a45c88465cec3a # v0.2.1
+    uses: bowler-hats/.github/.github/workflows/image.yml@9874068cab439f89d311231fcd718c3bd46c2525 # v0.4.0
     with:
       image: lego
       version: ${{ needs.plan.outputs.version }}
@@ -68,14 +68,14 @@ jobs:
           retention-days: 7
   release:
     needs: [plan, render]
-    uses: bowler-hats/.github/.github/workflows/version.yml@2ff8c34be34380fa53a81b50a1a45c88465cec3a # v0.2.1
+    uses: bowler-hats/.github/.github/workflows/version.yml@9874068cab439f89d311231fcd718c3bd46c2525 # v0.4.0
     with:
       assets: deploy-files
     permissions:
       contents: write
   deliver:
     needs: [plan, release]
-    uses: bowler-hats/.github/.github/workflows/deliver.yml@2ff8c34be34380fa53a81b50a1a45c88465cec3a # v0.2.1
+    uses: bowler-hats/.github/.github/workflows/deliver.yml@9874068cab439f89d311231fcd718c3bd46c2525 # v0.4.0
     with:
       version: ${{ needs.plan.outputs.version }}
       files: deploy-files
