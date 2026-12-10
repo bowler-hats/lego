@@ -4,3 +4,9 @@ dist/
 __pycache__/
 *.pyc
 .DS_Store
+.env.*
+!.env.example
+# Handover tools installed per session from the maintainers' skills, not distributed
+dev/outils/passation.sh
+dev/outils/verifier-memoires.sh
+dev/outils/hooks/

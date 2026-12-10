@@ -1,0 +1,77 @@
+# Check of this repository (starter kit pattern of bowler-hats/.github). Its `check` job, the one the organization's
+# rulesets require, passes only when every job it needs passed: `common`, the organization's common check (gitleaks on
+# the whole history, actionlint, zizmor), and `version`, the version the pull request carries, computed by changie
+# (tools/pret.sh writes it), both called at a pinned commit that Renovate advances; `tests` (unit tests and the
+# standalone page) and `image-test` (the image builds and answers its health check), this repository's own checks.
+# `check` always runs (`always()`) and fails when a job it needs failed, was skipped or was cancelled: a skipped
+# required check would count as passed. Read-only token; no secret.
+name: check
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+permissions: {}
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  common:
+    uses: bowler-hats/.github/.github/workflows/common-check.yml@2ff8c34be34380fa53a81b50a1a45c88465cec3a # v0.2.1
+    permissions:
+      contents: read
+  version:
+    uses: bowler-hats/.github/.github/workflows/version-check.yml@2ff8c34be34380fa53a81b50a1a45c88465cec3a # v0.2.1
+    permissions:
+      contents: read
+  tests:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Standalone page
+        run: python tools/construire.py ci dist/carnet-briques.html
+  image-test:
+    needs: tests
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Image build (not published)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: false
+          load: true
+          tags: carnet-briques:ci
+      - name: Start and health check
+        run: |
+          docker run -d --name ci -e AUTH_DESACTIVEE=1 -e RELEVE_HEURES=0 --read-only --tmpfs /tmp \
+            --cap-drop ALL --security-opt no-new-privileges -v "$RUNNER_TEMP/donnees:/donnees" -p 8080:8080 carnet-briques:ci
+          for _ in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/api/sante && exit 0; sleep 1; done
+          docker logs ci; exit 1
+  check:
+    needs: [common, version, tests, image-test]
+    if: ${{ always() }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every job it needs passed
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: jq -e 'length > 0 and all(. == "success")' <<<"$RESULTS"
