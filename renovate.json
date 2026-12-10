@@ -7,5 +7,17 @@
       "matchManagers": ["github-actions"],
       "groupName": "actions GitHub"
     }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Image de QEMU du workflow Publication, épinglée par version et empreinte dans une variable.",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": [
+        "BINFMT_IMAGE: (?<depName>tonistiigi/binfmt):(?<currentValue>qemu-v[0-9.]+)@(?<currentDigest>sha256:[0-9a-f]{64})"
+      ],
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "regex:^qemu-v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    }
   ]
 }

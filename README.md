@@ -108,7 +108,7 @@ UTILISATEURS="essai=$(printf 'essai\nmotdepasse-essai\n' | python -m app.motdepa
 python tools/construire.py 0.0.0 dist/carnet-briques.html   # page autonome
 ```
 
-Publier une version : changer le numéro dans `VERSION`, ajouter la section `## vX.Y.Z` dans `CHANGELOG.md`, pousser sur `main`. Le workflow « Publication » crée l'étiquette, la version GitHub et l'image. Mises à jour des dépendances : Renovate (`renovate.json`).
+Tout changement passe par une PR vers `main`, jamais par une poussée directe. Elle se fusionne par squash une fois le check `check` vert ; une PR sensible (elle ajoute un droit, un secret ou un environnement à un workflow) attend l'accord du mainteneur. Publier une version : dans la PR, changer le numéro dans `VERSION` et ajouter la section `## vX.Y.Z` dans `CHANGELOG.md`. À la fusion, le workflow « Publication » construit l'image et la page autonome dans un job sans droit d'écriture, publie l'image, puis crée la version GitHub en brouillon, y joint ses fichiers et la publie, ce qui crée l'étiquette. Mises à jour des dépendances : Renovate (`renovate.json`).
 
 ## Licence
 
