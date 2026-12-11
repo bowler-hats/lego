@@ -1,10 +1,12 @@
 # Weekly scan of the image of the latest release (ghcr.io/bowler-hats/lego:X.Y.Z) with Trivy, through the
 # organization's shared workflow (bowler-hats/.github, release/README.md): it fails on a critical vulnerability that has
-# a fix. Read-only; no secret.
+# a fix. Read-only; no secret. workflow_dispatch lets an external scheduler start it when GitHub drops the weekly
+# scheduled run, as GitHub's scheduler often does.
 name: scan
 on:
   schedule:
     - cron: '17 4 * * 1'
+  workflow_dispatch:
 permissions: {}
 jobs:
   scan:
