@@ -8,7 +8,7 @@
 Catalogue de sets de construction (LEGO et marques compatibles) avec relevé des prix des boutiques : service Python livré en image `ghcr.io/bowler-hats/lego` (amd64, arm64) avec son `compose.yaml` et son `.env.example`, et page autonome `carnet-briques-X.Y.Z.html` jointe à chaque version GitHub. Dernière version publiée : étiquette **v3.21.3**.
 
 ## Savoir
-- Versions : changie (`tools/changie.sh`, `tools/pret.sh`, kit de bowler-hats/.github) depuis le 10/12/2026 ; `CHANGELOG.md` = sortie de `changie merge`, et `changie next auto` part de v3.21.3 ; vérifié 10/12/2026
+- Versions : changie (`tools/changie.sh`, `tools/pret.sh`, kit de bowler-hats/.github) depuis le 10/12/2026 ; `CHANGELOG.md` = sortie de `changie merge`, et `changie next auto` part de v3.21.3 ; vérifié 15/12/2026
 - Historique des versions : jusqu'à v3.21.3, un seul fichier, `.changes/v3.21.3.md`, titres d'origine non datés (un titre daté ferait lire à version-check une version qui change sans chemin livré) ; vérifié 10/12/2026
 - Publication (LG-1) : `.github/workflows/release.yml` (poussée vers main), workflows partagés à v0.4.0 : `plan` → `image` (`lego`, amd64 et arm64, `VERSION_APP=vX.Y.Z`) → `render` (job propre) → `release` → `deliver` (branche `deploy`) ; simulé en local, pas encore en CI ; vérifié 10/12/2026
 - Artefact `deploy-files` de `render` : compose épinglé (`tools/rendre_compose.py`), `env.example`, page autonome ; version-release.sh joint tous ses fichiers, deliver.sh n'en lit que `docker-compose.yml` et `env.example` ; vérifié 10/12/2026
