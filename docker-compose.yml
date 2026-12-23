@@ -3,7 +3,7 @@
 # que si elle fonctionne telle quelle.
 services:
   carnet-briques:
-    image: ghcr.io/bowler-hats/lego:3.21.4@sha256:177b4ac994aee0dcd739bb2b4b13fc0ecc1c1e3dd0dc5643d55819e8a596c89e
+    image: ghcr.io/bowler-hats/lego:3.21.5@sha256:8cbf4c10787889111658806343550c8b5fe9e6ac87b0a41d8d5b9843e8172378
     container_name: ${NOM_CONTENEUR:-carnet-briques}
     restart: unless-stopped
     ports:
@@ -55,7 +55,7 @@ services:
   # Envoi des alertes par Signal (facultatif) : actif seulement avec COMPOSE_PROFILES=signal dans le .env.
   # Appareil relié au compte Signal (voir README).
   signal:
-    image: bbernhard/signal-cli-rest-api:0.101@sha256:2cf09d66a86fdd210e42ee91662216364acc27da1163a8c44167a77ea3a6559a
+    image: bbernhard/signal-cli-rest-api:0.102@sha256:6b35b3527459aec9c459398de33f4f229239b3f17b0989d4bceb5191ad71fca9
     profiles: [signal]
     container_name: ${NOM_CONTENEUR:-carnet-briques}-signal
     restart: unless-stopped
