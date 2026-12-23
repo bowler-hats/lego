@@ -2,9 +2,6 @@
 
 Newest version first. Each version: `## vX.Y.Z (YYYY-MM-DD)`, then two sentences.
 
-## v3.21.5 (2026-12-23)
-L'image facultative signal-cli-rest-api passe à 0.102, qui corrige une faille permettant d'écraser des fichiers du conteneur par une pièce jointe (alertes Signal seulement). La branche deploy livre désormais .env.example à la place de .env, avec les mêmes valeurs ; une pile existante continue sans geste, et nomme ce fichier dans « Additional env file » pour suivre les suivantes.
-
 ## v3.21.4 (2026-12-10)
 Publication par les workflows partagés de l'organisation : image amd64 et arm64 avec SBOM et provenance attestée, compose épinglé par empreinte sur la branche deploy, analyse Trivy chaque semaine, et image construite sur les bases Python et Dockerfile mises à jour depuis la 3.21.3 ; la page autonome, le compose et l'exemple d'environnement restent joints à chaque version. Elle remplace le workflow propre au dépôt et son fichier VERSION : le numéro vient du CHANGELOG écrit par changie, et l'image de signal-cli par défaut est épinglée par empreinte.
 
