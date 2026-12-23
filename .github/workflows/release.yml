@@ -5,7 +5,7 @@
 # its provenance and attests it; `render`, this repository's own job, read-only and without secret, writes the files
 # of the release into one artifact: the compose with every image pinned by digest (tools/rendre_compose.py), the
 # environment example and the standalone page; `release` tags the version and publishes its immutable GitHub release
-# with those files; `deliver` writes the compose and a `.env` made from the example on the `deploy` branch.
+# with those files; `deliver` writes the compose and a `.env.example` made from the example on the `deploy` branch.
 # Each caller grants exactly the rights of every job of the workflow it calls.
 name: release
 on:
