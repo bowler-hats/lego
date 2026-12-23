@@ -1,3 +1,3 @@
 kind: Fix
-body: L'image facultative signal-cli-rest-api passe à 0.102, qui corrige une faille permettant d'écraser des fichiers du conteneur par une pièce jointe (alertes Signal seulement). La branche deploy livre désormais .env.example à la place de .env, avec les mêmes valeurs ; une pile Dockhand le nomme dans « Additional env file ».
+body: L'image facultative signal-cli-rest-api passe à 0.102, qui corrige une faille permettant d'écraser des fichiers du conteneur par une pièce jointe (alertes Signal seulement). La branche deploy livre désormais .env.example à la place de .env, avec les mêmes valeurs : une pile existante continue sans geste, et nomme ce fichier dans « Additional env file » pour suivre les suivantes.
 time: 2026-12-23T22:39:48.62713308Z
