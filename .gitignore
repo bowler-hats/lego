@@ -6,7 +6,7 @@ __pycache__/
 .DS_Store
 .env.*
 !.env.example
-# Handover tools installed per session from the maintainers' skills, not distributed
+# Handover tools that earlier sessions installed here (now kept with the maintainers' notes), not distributed
 dev/outils/passation.sh
 dev/outils/verifier-memoires.sh
 dev/outils/hooks/
