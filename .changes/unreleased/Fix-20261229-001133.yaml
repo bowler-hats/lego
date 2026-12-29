@@ -1,0 +1,3 @@
+kind: Fix
+body: 'L''exemple de réglages et le README ne présentent plus IMAGE_TAG et SIGNAL_IMAGE_TAG comme un moyen de changer ou de figer l''image d''un compose livré. Celui d''une version ou de la branche deploy porte déjà ses images, figées par empreinte : ces deux variables ne servent qu''avec le compose.yaml du dépôt.'
+time: 2026-12-29T00:11:33.959874903Z
