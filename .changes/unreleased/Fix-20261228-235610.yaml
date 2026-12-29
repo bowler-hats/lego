@@ -1,3 +1,0 @@
-kind: Fix
-body: 'L''image repart de la version la plus récente de sa base Python 3.15, avec les correctifs de Debian parus depuis. Elle est désormais publiée par une tâche distincte de celle qui la construit : la machine qui exécute le Dockerfile ne peut plus ni publier ni signer.'
-time: 2026-12-28T23:56:10.655340851Z
