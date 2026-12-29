@@ -2,6 +2,9 @@
 
 Newest version first. Each version: `## vX.Y.Z (YYYY-MM-DD)`, then two sentences.
 
+## v3.21.6 (2026-12-29)
+L'image repart de la version la plus récente de sa base Python 3.15, avec les correctifs de Debian parus depuis. Elle est désormais publiée par une tâche distincte de celle qui la construit : la machine qui exécute le Dockerfile ne peut plus ni publier ni signer.
+
 ## v3.21.5 (2026-12-23)
 L'image facultative signal-cli-rest-api passe à 0.102, qui corrige une faille permettant d'écraser des fichiers du conteneur par une pièce jointe (alertes Signal seulement). La branche deploy livre désormais .env.example à la place de .env, avec les mêmes valeurs ; une pile existante continue sans geste, et nomme ce fichier dans « Additional env file » pour suivre les suivantes.
 
