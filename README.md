@@ -17,7 +17,7 @@ La page autonome est jointe à chaque [version](https://github.com/bowler-hats/l
 
 ## Service
 
-Image : `ghcr.io/bowler-hats/lego` (amd64 et arm64), publiée à chaque nouvelle version sous `X.Y.Z`, avec son SBOM et sa provenance attestée (`gh attestation verify oci://ghcr.io/bowler-hats/lego:X.Y.Z --repo bowler-hats/lego --signer-repo bowler-hats/.github`, car c'est le workflow partagé qui signe). Les étiquettes mobiles `X.Y`, `X` et `latest` suivent la plus haute version de leur portée et ne reculent jamais (pas d'étiquette `0` pour une version 0.x) : `IMAGE_TAG=3.21` suit les correctifs de la 3.21, `latest` toutes les versions ; `IMAGE_TAG=X.Y.Z`, ou le compose joint à la version (épinglé par empreinte), fige une version.
+Image : `ghcr.io/bowler-hats/lego` (amd64 et arm64), publiée à chaque nouvelle version sous `X.Y.Z`, avec son SBOM et sa provenance attestée (`gh attestation verify oci://ghcr.io/bowler-hats/lego:X.Y.Z --repo bowler-hats/lego --signer-repo bowler-hats/.github`, car c'est le workflow partagé qui signe). Les étiquettes mobiles `X.Y`, `X` et `latest` suivent la plus haute version de leur portée et ne reculent jamais (pas d'étiquette `0` pour une version 0.x) : `IMAGE_TAG=3.21` suit les correctifs de la 3.21, `latest` toutes les versions ; `IMAGE_TAG=X.Y.Z`, ou le compose joint à la version (épinglé par empreinte), fige une version. `IMAGE_TAG` et `SIGNAL_IMAGE_TAG` ne valent qu'avec le `compose.yaml` du dépôt : le `docker-compose.yml` joint à une version ou posé sur la branche `deploy` porte déjà ses images et ne les lit pas. Pour revenir en arrière avec ce compose, reprendre le compose de la version voulue ; une pile qui suit `deploy` attend une nouvelle version qui annule le changement.
 
 1. Récupérer `compose.yaml` et `.env.example` du dépôt, ou `docker-compose.yml` et `env.example` joints à une [version](https://github.com/bowler-hats/lego/releases) (images épinglées par empreinte), et copier l'exemple en `.env`.
 2. Créer une empreinte par compte et la reporter dans `UTILISATEURS` (`nom=empreinte;nom2=empreinte2`) :
@@ -59,9 +59,9 @@ Le conteneur [signal-cli-rest-api](https://github.com/bbernhard/signal-cli-rest-
 5. Dans `ALERTES`, le groupe pour chaque compte : `alice=signal:group.…;bob=signal:group.…,courriel:…`. Une même destination ne reçoit chaque message qu'une fois. Redéployer.
 6. « Envoyer un essai » dans la vue Synchronisation.
 
-Signal retire un appareil relié resté 30 jours sans connexion : le conteneur relève les messages toutes les 6 heures, comme le protocole le demande, ce qui le garde actif. Si le téléphone refuse la liaison (« appareil obsolète »), l'image stable est trop ancienne : mettre `SIGNAL_IMAGE_TAG` sur une construction récente de l'image (signal-cli 0.14.10 ou plus récent).
+Signal retire un appareil relié resté 30 jours sans connexion : le conteneur relève les messages toutes les 6 heures, comme le protocole le demande, ce qui le garde actif. Si le téléphone refuse la liaison (« appareil obsolète »), l'image stable est trop ancienne : mettre `SIGNAL_IMAGE_TAG` sur une construction récente de l'image (signal-cli 0.14.10 ou plus récent), avec le `compose.yaml` du dépôt ; avec un `docker-compose.yml` livré, y changer l'image à la main ou attendre la version suivante.
 
-Entretien : signal-cli doit suivre les changements des serveurs Signal ; Renovate propose chaque nouvelle version de l'image (valeur par défaut du compose, publiée avec la version suivante du Carnet) ; un `SIGNAL_IMAGE_TAG` mis dans le `.env` la remplace et se met à jour à la main, au moins tous les trois mois. Un envoi Signal en échec n'empêche pas les autres canaux.
+Entretien : signal-cli doit suivre les changements des serveurs Signal ; Renovate propose chaque nouvelle version de l'image (valeur par défaut du compose, publiée avec la version suivante du Carnet) ; un `SIGNAL_IMAGE_TAG` mis dans le `.env` la remplace (avec le `compose.yaml` du dépôt) et se met à jour à la main, au moins tous les trois mois. Un envoi Signal en échec n'empêche pas les autres canaux.
 
 ### Photos des sets
 

@@ -2,6 +2,9 @@
 
 Newest version first. Each version: `## vX.Y.Z (YYYY-MM-DD)`, then two sentences.
 
+## v3.21.7 (2026-12-29)
+L'exemple de réglages et le README ne présentent plus IMAGE_TAG et SIGNAL_IMAGE_TAG comme un moyen de changer ou de figer l'image d'un compose livré. Celui d'une version ou de la branche deploy porte déjà ses images, figées par empreinte : ces deux variables ne servent qu'avec le compose.yaml du dépôt.
+
 ## v3.21.6 (2026-12-29)
 L'image repart de la version la plus récente de sa base Python 3.15, avec les correctifs de Debian parus depuis. Elle est désormais publiée par une tâche distincte de celle qui la construit : la machine qui exécute le Dockerfile ne peut plus ni publier ni signer.
 
