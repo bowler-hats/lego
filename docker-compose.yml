@@ -3,7 +3,7 @@
 # que si elle fonctionne telle quelle.
 services:
   carnet-briques:
-    image: ghcr.io/bowler-hats/lego:3.21.6@sha256:45b80072e3a6d2bf05cd19fa9f004fbe982abbc5b53a0cbb5c6feb346299d502
+    image: ghcr.io/bowler-hats/lego:3.21.7@sha256:08776322fb3750435c4f65eba5e773384282913129222fb506e384429bd4ea55
     container_name: ${NOM_CONTENEUR:-carnet-briques}
     restart: unless-stopped
     ports:
