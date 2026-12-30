@@ -72,6 +72,14 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges -v "$RUNNER_TEMP/donnees:/donnees" -p 8080:8080 carnet-briques:ci
           for _ in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/api/sante && exit 0; sleep 1; done
           docker logs ci; exit 1
+  # Before/after of what is displayed: it informs and holds nothing, so check does not wait for it.
+  before-after:
+    if: github.event_name == 'pull_request'
+    uses: bowler-hats/.github/.github/workflows/before-after.yml@b3591695b16f1ebc48b69e4b4a2bdd90109ad102 # v1.10.0
+    permissions:
+      contents: read
+    with:
+      settings: tests/before-after.mjs
   check:
     needs: [common, version, tests, image-build, image-test]
     if: ${{ always() }}
