@@ -3,15 +3,6 @@
   "extends": [
     "github>bowler-hats/.github:renovate-config"
   ],
-  "packageRules": [
-    {
-      "description": "Nothing merges by itself here, unlike the organization's preset: an update of the image (Dockerfile) needs its release commit (tools/pret.sh), and this repository has never merged an update without a session.",
-      "matchPackageNames": [
-        "*"
-      ],
-      "automerge": false
-    }
-  ],
   "customManagers": [
     {
       "customType": "regex",
