@@ -609,7 +609,7 @@ const norm = u => { try { const x = new URL(u); return (x.hostname.replace(/^www
 const ideeFor = u => IDEES.find(r => r.offres.some(o => norm(o.url) === norm(u)));
 // produit de la sélection pour ce set : celui de la ligne cliquée quand il est donné, sinon le premier
 const selDe = (r, id) => (id && souhaits.find(s => s.id === id)) || souhaits.find(s => r.offres.some(x => norm(x.url) === norm(s.url)));
-const thumbUrl = (u, w) => u && u.includes("cdn.shopify.com") ? u + (u.includes("?") ? "&" : "?") + "width=" + w : u;
+const thumbUrl = (u, w) => hostOf(u) === "cdn.shopify.com" ? u + (u.includes("?") ? "&" : "?") + "width=" + w : u;
 const BRICK = '<svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="4" width="24" height="20" rx="4" fill="var(--faint)"/><g fill="var(--card)"><circle cx="8" cy="10" r="2.6"/><circle cx="18" cy="10" r="2.6"/><circle cx="8" cy="18" r="2.6"/><circle cx="18" cy="18" r="2.6"/></g></svg>';
 const thumb = (src, alt, secours) => { src = src || secours; if (secours === src) secours = "";
   return `<span class="thumb">${src ? `<img src="${esc(thumbUrl(safeUrl(src), 240))}" alt="${esc(alt)}" loading="lazy"${secours ? ` data-secours="${esc(thumbUrl(safeUrl(secours), 240))}"` : ""}>` : BRICK}</span>`; };
