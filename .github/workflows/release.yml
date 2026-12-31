@@ -76,7 +76,7 @@ jobs:
       contents: write
   deliver:
     needs: [plan, release]
-    uses: bowler-hats/.github/.github/workflows/deliver.yml@193021d5ab72479f5c4eaf6f6327171ec310f3b4 # v1.6.0
+    uses: bowler-hats/.github/.github/workflows/deliver.yml@447ccbc0e8f161d62db8f42e1a37c3d1cd985419 # v1.14.0
     with:
       version: ${{ needs.plan.outputs.version }}
       files: deploy-files
@@ -86,3 +86,4 @@ jobs:
       keep-commented: IMAGE_TAG SIGNAL_IMAGE_TAG COMPOSE_PROFILES AUTH_DESACTIVEE
     permissions:
       contents: write # the deploy branch
+      checks: write # the mark `delivered`, which the branch requires
