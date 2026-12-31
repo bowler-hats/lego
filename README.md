@@ -49,7 +49,7 @@ Le Carnet répond sur `http://127.0.0.1:8080`, depuis la machine elle-même. L'o
 
 Python 3.15, bibliothèque standard seule : `app/` (le service), `web/` (la page), `data/` (boutiques, marques, thèmes, corrections). Essais : `python -m unittest discover -s tests -t .`
 
-- [Le service, partie par partie](docs/service.md) · [Architecture du moteur](docs/moteur-de-recherche.md) · [Ce qui vient d'un script, ce qui vient d'un modèle de langue](docs/mecanique-et-llm.md)
+- [Le service, partie par partie](docs/service.md) · [Comment marche le moteur de recherche](docs/moteur-de-recherche.md) · [Ce qui vient d'un script, ce qui vient d'un modèle de langue](docs/mecanique-et-llm.md)
 - [Développer et publier](docs/developper.md)
 
 ## Aller plus loin

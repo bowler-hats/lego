@@ -23,6 +23,15 @@ Le workflow `scan` passe Trivy sur l'image de la dernière version chaque semain
 
 Polices embarquées (`web/polices/`) : Inter, Space Grotesk et JetBrains Mono. Elles sont servies par le service : aucune requête vers Google.
 
+## Conventions de la page
+
+Validées le 23/11/2026, elles valent pour toutes les vues :
+
+- un clic sur une ligne ouvre la fiche ; seule la fiche mène à une boutique (« Voir chez … ») ;
+- le même bloc de prix partout : prix port compris, puis prix et port, puis boutique et délai, puis pastilles ;
+- une couleur, un sens : vert bon pour acheter, orange à vérifier, gris neutre, rouge fait renoncer ;
+- une valeur absente ne s'affiche pas ; un prix sans port connu est dit « hors port ».
+
 ## Vérifier l'image
 
 L'image `ghcr.io/bowler-hats/lego` (amd64 et arm64) porte la liste de ses composants et la preuve de son origine :

@@ -1,65 +1,81 @@
-# Moteur de recherche — architecture (v3)
+# Comment marche le moteur de recherche
 
-État au 20/11/2026 : en service depuis la v3.0.0. Remplace le catalogue figé de 34 sets par un index de tous les sets pour adultes vendus en France, tenu à jour sans intervention.
+Pour qui veut comprendre ou modifier le moteur. Pour s'en servir : [Trouver un set et juger son prix](../guide/chercher.md).
 
-## Objectif
+![Exemple inventé. Trois boutiques vendent le même set Mould King sous les numéros MK13191, 13191 et 13191S. Même marque et même numéro : le service en fait un seul set, dit que ses briques sont Technic, son thème Voitures et sa taille 62 cm, puis retient KBS à 144,90 € port compris, alors que Bausteinreich affichait le prix le plus bas sans le port. La recherche se fait ensuite dans le navigateur.](images/moteur.svg)
 
-L'onglet principal devient un moteur de recherche : saisie libre et filtres toujours visibles sur les sets LEGO officiel et des marques alternatives de qualité, avec le meilleur prix du jour (port compris), la fraîcheur de chaque prix et les autres offres. Tout fonctionne sans Claude : synchronisation automatique, nouveaux sets ajoutés seuls, thèmes et types déduits par règles.
+*Exemple inventé, calculé avec les règles et les frais de port du service.*
 
-## Principe : un index local nourri par des connecteurs
+## 1. Lire
 
-Interroger chaque site à chaque frappe serait lent, fragile et impoli. Le service tient un **index local** (un fichier JSON par source dans le dossier de données) que des **connecteurs** remplissent chaque jour et à la demande. Le navigateur reçoit tout l'index, compressé, et filtre lui-même : saisie et filtres instantanés. Ouvrir une fiche relit ses offres en direct.
+| Source | Ce qu'elle apporte | Quand |
+|---|---|---|
+| KBS, Bausteinreich, Mould King officiel | sets des marques alternatives : nom, prix, stock, photos | chaque jour ; les sets de la sélection, chaque heure |
+| BricksValue et Rebrickable, éteints au départ | sets LEGO de 500 pièces et plus, et leur prix chez les revendeurs français | BricksValue après chaque mise à jour du site, Rebrickable chaque jour |
+| Liste tenue à la main | 34 sets choisis, dont 12 LEGO au prix du 19/11/2026 | jamais relue ; une offre lue la remplace |
+| De BrickPlaats, Brickland | LEGO d'occasion | chaque jour ; [pas encore montré dans la page](service.md#occasion) |
 
-| Connecteur | Sources | Apport | Charge pour la source |
+- **Une boutique en panne n'arrête pas les autres** : ses offres précédentes restent affichées.
+- **Une page qui n'a pas changé n'est pas retéléchargée.**
+- **BricksValue** demande [son accord écrit](../guide/catalogue.md#lego-officiel). Ses fiches sont lues une par une, étalées sur six heures environ, la sélection d'abord. Seuls les sets d'adultes (16 ans et plus, ou 2000 pièces et plus) sont relus.
+- **D'autres sites ont été étudiés** : [lesquels, et ce qui bloque](sources-etudiees.md).
+
+## 2. Assembler
+
+### Garder les vrais sets
+
+Un produit entre dans le catalogue s'il est d'une [marque connue](../app/normalise.py) et compte au moins 500 pièces (ou coûte au moins 50 € quand le nombre de pièces manque). Lots, pièces détachées, éclairages et vitrines sont écartés.
+
+### Regrouper les offres
+
+Même marque et même numéro : c'est le même set. Les lettres ajoutées par une boutique (MK devant, S derrière) ne comptent pas. Si le nombre de pièces diffère de plus de 10 %, ce sont deux versions du set, gardées à part.
+
+### Classer
+
+Ce qu'une personne a choisi l'emporte sur ce qui est lu, et ce qui est lu sur ce qui est deviné.
+
+| | Choisi | Sinon, relevé | Sinon, deviné |
 |---|---|---|---|
-| Shopify, catalogue JSON public `/products.json` | KBS (euros, Allemagne), Bausteinreich (euros, Allemagne), boutique officielle Mould King (euros avec le marché France, expédition depuis la Chine) | marques alternatives : nom, prix, stock, précommande, photos, étiquettes, référence | 2 à 7 pages par boutique et par jour, redemandées sous condition (ETag : une page inchangée revient sans contenu, vérifié le 21/11/2026 sur les trois boutiques) ; chaque heure, une requête `/products/<poignée>.js` par offre de la sélection |
-| Fiches produit KBS | kbs-shop.com | dimensions (absentes du catalogue JSON) | une fois par produit, gardé ensuite |
-| Rebrickable, export CSV public | rebrickable.com | catalogue LEGO officiel : numéro, nom, thème, pièces, année, photo | 2 fichiers à chaque synchronisation |
-| BricksValue, fiches publiques | bricksvalue.com/fr | prix LEGO.com France et offres des revendeurs français, retrait | voir ci-dessous |
-| Occasion, catalogues publics (`app/sources/occasion_boutiques.py`) | De BrickPlaats (Shopify `/products.json`, Pays-Bas), Brickland (API publique WooCommerce `/wp-json/wc/store/v1/products`, France) | sets LEGO officiel d'occasion de vendeurs professionnels : prix, état, disponibilité | catalogue entier une fois par jour : environ 40 pages chez BrickPlaats (9913 produits le 23/11/2026 : 99 s avec une pause de 1.5 s, environ 2 min avec la pause par défaut de 2 s), 3 chez Brickland ; pas de relecture avant 20 h, redémarrage compris |
-| Occasion, API avec clés (`app/sources/occasion.py`) | BrickLink (guide des prix), eBay (API Browse, eBay France) | prix d'occasion : annonces et ventes sur 6 mois (BrickLink), annonces de particuliers et de professionnels (eBay) | BrickLink : 2 appels par set et par semaine ; eBay : 1 appel à l'ouverture d'une fiche, gardé 6 h ; éteints sans clés |
-| Boutiques (`app/boutiques.py`) | 16 boutiques de `data/boutiques.json` | pays, devise, livraison en France, port, délai, avis | une fois par semaine, 4 requêtes par boutique au plus (`meta.json`, accueil, livraison, mentions légales), plus l'API publique de Trusted Shops ; une seconde au moins entre deux requêtes vers un même site, tous modules confondus, et pause de tout le service sur le site après un 429 (`Retry-After` borné entre 1 minute et 1 heure, sinon 10 minutes) ; boutique relue une heure après une pause |
-| Photos (`app/photos.py`, `app/cache_photos.py`) | sites des photos (Shopify, Rebrickable, Brickset) | copie locale des photos | vignette une fois par photo, grande à la première demande ; 0.5 s entre deux requêtes sur un même site |
+| **Briques** | par un administrateur, ou dans les corrections | sur les photos du set | d'après les sets de la même série, puis les mots de la boutique |
+| **Thème** | dans les corrections, ou dans la liste tenue à la main | dans le nom, les étiquettes de la boutique ou Rebrickable | d'après la licence, la série, puis la marque |
+| **Taille** | dans les corrections, ou dans la liste tenue à la main | chez la boutique | d'après les sets déjà mesurés |
 
-**BricksValue** : ses conditions interdisent la collecte automatisée sans son accord écrit ; BricksValue l'a donné par courriel le 20/11/2026 pour cet usage non commercial et raisonnable (« API et JSON »), sans documentation d'API. Aucune API publique de données n'existe (constat du 20/11) : le connecteur lit la réponse de données de chaque fiche (format React Server Components, `?_rsc` avec l'en-tête `RSC: 1`, 58 Ko contre 675 Ko pour la page), qui porte le JSON-LD des offres et toutes les photos ; la page HTML sert de secours. Jusqu'en novembre 2026 elle portait aussi la série quotidienne des prix par revendeur, dont le dernier jour datait chaque prix ; elle n'y est plus (constat du 21/11) : la date affichée devient le jour (fuseau du service, `TZ`) de la dernière publication de BricksValue, lue dans le `dateModified` de la page, le même pour toutes les fiches (2026-11-21T14:59:06Z sur 8 fiches le 21/11). Le connecteur se limite aux sets pour adultes (16 ans et plus, ou 2000 pièces et plus, d'après Rebrickable) et relit chacune de leurs fiches une fois après chaque publication, une à la fois, celles de la sélection d'abord, étalées sur 6 heures environ (la durée de chaque lecture s'ajoute) ; une fiche en échec est réessayée après 1 h, 6 h puis 24 h ; une fois toutes à jour, une fiche par heure (la plus ancienne) sert de sonde pour la publication suivante. Soit, pour N fiches pour adultes, N + 24 lectures par jour (0.6 × N avec la rotation sur 40 heures d'avant la v3.15). « Relire les prix » dans une fiche la relit aussitôt, une seule fois pour toutes ses offres. Désactivé par défaut dans le dépôt public, activé par `.env`.
+- **Une série**, c'est la marque et les deux premiers chiffres : « Mould King 13… ». Quand 9 de ses sets sur 10 ont les mêmes briques, les autres sont supposés pareils (il faut au moins 10 sets sûrs).
+- **Ce qui est deviné n'est pas toujours signalé.** La page montre un thème deviné comme les autres ; elle ne montre pas une taille devinée.
+- **L'univers** (Star Wars, Harry Potter…) est relevé à part du thème. La page ne l'affiche pas encore.
+- **Les mots des thèmes** servent aussi à la recherche : « voiture » trouve « Car », « bateau » trouve « Schiff ».
+- **Un nom seulement en allemand** est traduit mot à mot ; l'original reste cherchable.
 
-Reportés : Lumibricks et Pantasy (prix en dollars, expédition internationale : conversion et douane à traiter), Cobi et BlueBrixx (pas de catalogue JSON, microdonnées à lire), boutiques officielles CaDA (conditions interdisant la collecte) et Reobrix (rien de lisible). Écartés : LEGO.com (refuse les robots ; seule sa page de livraison se lit), Reddit (robots.txt), API Amazon et AliExpress (conditions d'accès), Idealo et LeDénicheur (pas d'API).
+### Comparer les prix
 
-Occasion, évaluation du 22 et 23/11/2026 (agent du service, sans contournement) : aucune API gratuite ne donne d'annonces d'occasion achetables depuis la France. Contrôle anti-robot, non lus : Leboncoin et Vinted (DataDome), pages de BrickLink (« Human Verification »), BrickEconomy (Cloudflare), Rebuy (épreuve de calcul), idealo, Catawiki, LeDénicheur, Cdiscount, Fnac. Clés nécessaires : BrickLink et eBay (connecteurs écrits, éteints sans clés), BrickOwl (accès au catalogue sur approbation de ses administrateurs ; pages refusées aux adresses de centre de données), BrickEconomy (cote estimée, API réservée à l'abonnement Premium, 100 appels par jour). Hors sujet ou disparus : Rakuten France (place de marché fermée le 30/09/2026), Brickset (prix de détail seulement, pas la France), BrickPicker (marché américain), Brickmerge (neuf, Allemagne). À évaluer avec le lot 0 de la refonte : BrickPlus (WooCommerce, prix exact par état seulement par variation), Retrobriques (sets anciens, pages à lire), Marktplaats et Kleinanzeigen (annonces de particuliers, pages lisibles, conditions non lues). Brickfact : ses conditions (06/11/2026) demandent un accord écrit pour toute lecture automatisée.
+Une offre en vente passe avant une précommande, puis la moins chère port compris l'emporte. Quand le port est inconnu, il compte pour 7 € dans ce classement, et la page écrit « hors port ».
 
-## Normalisation (`app/normalise.py`)
+Chaque offre garde un prix par jour, pendant 120 jours. C'est ce qui permet de dire « plus bas relevé » ou de signaler [une remise douteuse](../guide/chercher.md#lire-le-prix).
 
-- **Prix** : euros seulement ; une offre dont la devise est inconnue n'est pas indexée. Port vers la France et délai par boutique (`data/sources.json`) ; le meilleur prix compte le port.
-- **Un set, plusieurs offres** : même marque (table d'alias) et même numéro (préfixes de boutique retirés). Quand une seule boutique vend un set, l'interface le dit.
-- **Disponibilité** : en vente, précommande (étiquettes « vorbestellung », « pre-order »), épuisé. Un set est épuisé seulement si toutes ses offres le sont. Trois cases à cocher, chacune ajoutant ses sets ; par défaut : en vente et précommande, épuisés masqués.
-- **Thèmes** : le sujet du set, plusieurs par set, depuis les étiquettes des boutiques (comparées par mot entier ; une étiquette qui mêle deux sujets, comme « Architecture And Rail » de Mould King, ne classe pas), des mots-clés du nom en français, anglais et allemand, mots composés allemands compris, et, pour LEGO officiel, une correspondance des thèmes Rebrickable (Botanicals : Fleurs et décoration ; LEGO Art : Art et mosaïques…) (`data/themes.json`, éditable) : Aérospatial, Marine, Voitures, Engins et camions, Architecture, Trains, Militaire, Mécanique, Fleurs et décoration, Noël, Répliques d'armes et de sabres, Animaux et dinosaures, Robots et mechas, Personnages et figurines, Art et mosaïques, Contes et fantastique, Objets et jeux. Les mots-clés servent aussi de dictionnaire : chercher « bateau » trouve « Schiff ». Un set dont aucun sujet n'est reconnu reçoit un thème estimé (`themes_estimes` du catalogue : « univers », thème par défaut de sa licence ; « série », thème de la moitié au moins des sets de sa série, trois au moins ; « marque », thème le plus fréquent de sa marque) : aucun set n'est sans thème. Mesure du 23/11/2026 : catalogue local complet (1002 sets) 0 sans thème, 24 estimés ; 412 sets LEGO officiel suivis, 0 sans thème, 68 estimés (160 sans thème avant).
-- **Univers** : la licence ou le monde de fiction (Star Wars, Harry Potter, Marvel, Pokémon, Pirates des Caraïbes…), depuis le chemin de thèmes Rebrickable, les étiquettes et les mots du nom (les marques alternatives ne citent pas la licence : TIE Bomber, Black Pearl…) ; un set sans licence n'en a pas. Liste et thème par défaut de chaque univers : `data/themes.json`. Champ `univers` des sets et liste des univers dans `/api/catalogue` (affichage : à venir).
-- **Type de briques** : Technic ou classique, dans cet ordre de preuve : choix d'un compte administrateur depuis la fiche (`ADMINS`, `corrections_locales.json`), corrections à la main (`data/corrections.json`), étalon des photos (`data/types_photos.json`, 812 sets relevés le 21/11/2026), série (marque et deux premiers chiffres du numéro, comptée sur ces seuls types sûrs : au moins 10 sets et 90 % du même type), enfin signaux des boutiques, mesurés contre l'étalon : catégorie de produit de KBS (« Brickbuild-Set » 105 classiques sur 108 ; « Technic set » 134 Technic sur 163, gardé faute de mieux après la série), étiquettes classiques de Mould King (99 sur 100), étiquette « Construction » de Mould King (48 Technic sur 48), mots « brick build » ou « Klemmbaustein », marques qui ne font que des briques classiques, mot « Technic » dans le nom (pas dans les étiquettes). Les offres des boutiques Shopify gardent leurs signaux bruts (catégorie, étiquettes, nom) : type et thèmes sont recalculés à chaque reconstruction du catalogue, une règle changée s'applique au redémarrage, sans attendre la synchronisation suivante (offres enregistrées avant la v3.15 : à la synchronisation suivante). Mesure du 21/11/2026, chaque set prédit sans sa propre photo : 581 justes, 22 faux, 163 sans type ; le tri de la v3.13, mesuré auparavant contre la catégorie de KBS (qui classe « Technic set » 29 sets à picots sur 163), classait Technic 103 sets à picots, surtout les voitures « Creative Idea » de l'étiquette « Technic-Vehicles » de Mould King. Un set nouveau resté sans type n'est visible, dans le filtre Briques (« À classer ») et dans la vue Synchronisation, que des administrateurs.
-- **Noms** : un set vendu seulement par une boutique allemande reçoit une traduction mot à mot de son nom (`data/glossaire.json`) ; le nom d'origine reste cherchable.
-- **Corrections** : `data/corrections.json` réunit ou sépare des offres et impose nom, type, thèmes ou dimensions d'un set.
-- **Pièces** : catalogue, description ou titre. **Dimensions** : description de la boutique (trois cotes, ou cotes écrites une à une : « At 44 cm long », « stands 53.9 cm tall », « a finished width of 70 cm », « Length: 45 cm Width: 20 cm » ; centimètres, millimètres ou pouces ; anglais, allemand, français ; la cote d'une pièce ou d'un objet joint collé à son axe écartée ; méthode : `app/cotes.py`), fiche ou carte produit (KBS), description de LEGO officiel reprise par la fiche BricksValue (« Mesure plus de 21 cm de haut, 84 cm de long et 60 cm de large ») ; chaque cote garde sa source (`dims_source`). Sans cote publiée, plus grande dimension estimée (`dims_estimees`, méthode dans `dims_estime`) par une règle étalonnée sur les sets mesurés du catalogue (`dimensions_par_defaut` d'`app/index.py`), servie à part tant que la page ne la marque pas (lot C4) ; le filtre de taille ne porte que sur les cotes mesurées.
-- **Historique des prix** (`app/historique.py`) : prix, prix barré et disponibilité de chaque offre, un point par jour (la dernière lecture du jour), 120 jours, alimenté par toutes les lectures ; fichier réécrit au plus toutes les 5 minutes et à l'arrêt du conteneur, un fichier illisible est mis de côté (`historique_prix.illisible`) sans bloquer le catalogue. Prix barré : `compare_at_price` de Shopify, gardé s'il dépasse le prix. La fiche montre la courbe, le prix barré et le plus bas prix relevé sur les 30 jours précédents (le jour même exclu ; « sur N jours » tant que l'historique est plus court) ; un prix barré est signalé quand, dans les 30 jours précédant le début de la remise (jours de suite avec un prix barré), la boutique vendait déjà au prix du jour ou moins (« déjà 150.00 € avant la remise ») ; une remise présente dès le premier relevé n'est pas jugée. Les jours où l'offre était épuisée ne comptent pas. La liste montre la remise annoncée (« −8 % », 1 % au moins, au gris si douteuse) ou « Plus bas relevé » (prix du jour inférieur de 1 % au moins au plus bas relevé des jours précédents, avec 7 jours d'historique au moins).
-- **Port** : écrit par boutique (`data/sources.json`) et par revendeur (`data/livraison.json`) ; les pages de livraison sont relues chaque semaine, un montant disparu est signalé, le port de KBS lu sur sa ligne « France » s'applique seul.
-- **Périmètre** : marques de la liste, prix positif, 500 pièces au moins (ou 50 € si le nombre est inconnu), lots, pièces détachées, éclairages et vitrines exclus.
+### Ajouter les tests
 
-## Couche éditoriale
+Dix chaînes et blogs sont suivis chaque jour. Un article ou une vidéo est rattaché à un set quand son titre cite la marque et le numéro ; le service donne le lien, sans juger. Les avis « Favorable » ou « Mitigé » viennent de la liste tenue à la main.
 
-Les tests indépendants et verdicts des 32 sets restent attachés à leur set. S'y ajoutent des liens de tests rattachés par script (`app/tests_auto.py`), sans verdict : vidéos et articles dont le titre nomme la marque et le numéro du set. Sources (`data/tests_sources.json`) : chaînes YouTube Held der Steine, The Brickfreaks, Noppenstein Stube (allemand), Merlin's Bricks, Brick Me Up Scottie, Monster Brick Reviews (anglais), Brodaty Geek (polonais), blogs steine-kanal.de, StoneWars et Promobricks (articles de test seulement, filtrés par leur titre). L'historique vient d'une amorce versionnée (`data/tests_amorce.json`, 6276 liens, produite avec yt-dlp, hors du service, par `tools/amorcer_tests.py`) ; le service relit chaque jour les flux publics (15 dernières vidéos, 10 à 20 derniers articles). Mesure du 20/11/2026 : Mould King 152 sets sur 598, CaDA 35 sur 53, Cobi 19 sur 37, Reobrix 19 sur 57 ; sans source : JIE STAR (vendu sous des numéros de boutique que les tests ne citent pas), Lonestar, Kazi, Bole Brick, Rastar, MOYU, TGL, iM.Master. Échantillons contrôlés à la main : 1 rattachement faux sur 93, dû au titre de la source. Chaque fiche porte aussi « Rechercher des tests sur le web » (DuckDuckGo, marque et numéro). Sélection partagée, ajout par lien et achats masqués inchangés.
+## 3. Chercher
 
-## Interface de l'onglet principal
+Les boutiques ne sont pas interrogées pendant qu'on tape : ce serait lent, et pénible pour elles. Le navigateur a déjà tout le catalogue.
 
-- Plus de titre : la saisie libre en tête (nom, numéro, marque, thème en français).
-- Filtres toujours visibles au défilement (colonne fixe sur ordinateur, barre fixe dépliable sur téléphone) : thèmes ; LEGO officiel ou marques alternatives, puis marques par leur logo ; type de briques par une icône (brique ou poutre Technic) ; curseur de prix plafond (piste en dégradé) ; taille en trois boutons, par la longueur du set monté (Petit, moins de 40 cm ; Moyen, 40 à 59 cm ; Grand, 60 cm et plus) ; disponibilité en cases à cocher.
-- Résultat, colonnes triables : photo ; set (nom, logo, marque, numéro, type de briques, thèmes) ; taille ; pièces ; prix ; avis (verdict des testeurs, sinon nombre de tests) ; ajout à la sélection. La Sélection a les mêmes colonnes, plus le statut.
-- Conventions de toutes les vues (validées par le mainteneur le 23/11/2026) : un clic sur une ligne ouvre la fiche ; seule la fiche mène à une boutique (« Voir chez … », nom de la boutique sur chaque offre) ; même bloc de prix partout (prix port compris, puis prix et port, puis boutique et délai, puis pastilles) ; une couleur, un sens (vert bon pour acheter, orange à vérifier, gris neutre, rouge fait renoncer) ; une valeur absente ne s'affiche pas, et un prix sans port connu est dit « hors port ».
-- Fiche : pièces, dimensions, type de briques ; offres relues en direct, chacune avec le bloc de prix, la courbe des prix relevés et la date du relevé ; tests ; pour un produit de la sélection, son statut, sa modification et son retrait.
-- Photos : liens vers les sources, vérifiés en continu par le service ; photo introuvable remplacée par la suivante du set ([service.md](service.md#photos-des-sets)).
-- Logos : icônes des sites des marques récupérées par le service dans son dossier de données (rien dans le dépôt) ; pastille aux initiales sinon.
+Ouvrir une fiche demande au service les autres photos, les tests et la courbe des prix. Seul son bouton « Relire les prix » interroge les boutiques en direct.
 
-## Suivi et santé
+## Où changer quoi
 
-La vue « Relevé des prix » devient « Synchronisation » : une ligne par source (dernier passage, produits lus, nouveaux, disparus, erreurs), le suivi en direct et les points à vérifier. Le conteneur passe « unhealthy » seulement si la synchronisation programmée est arrêtée ou si toutes les sources échouent : une source en panne ne bloque pas les autres. Le module de surveillance (`app/surveillance.py`) envoie lui-même un message à l'administrateur (`ALERTES_SERVICE`) quand le service se dégrade ou se rétablit, quand une source lit moins de 70 % de sa médiane habituelle (sets ou dimensions : boutique qui a changé ses pages), quand un champ du catalogue est nettement moins souvent mesuré que d'habitude (complétude, `app/completude.py`) et quand une condition de livraison change ; il garde une copie quotidienne de la sélection (14 jours).
+| Pour changer | Fichier |
+|---|---|
+| une boutique lue, son port par défaut | `data/sources.json` |
+| le port des revendeurs LEGO | `data/livraison.json` |
+| un set mal nommé, mal classé, mal regroupé | `data/corrections.json` |
+| la liste tenue à la main | `data/catalogue.json` |
+| les briques relevées sur les photos | `data/types_photos.json` |
+| les thèmes, les univers et leurs mots | `data/themes.json` |
+| la traduction des noms allemands | `data/glossaire.json` |
+| les chaînes et blogs suivis | `data/tests_sources.json` |
+| la lecture des boutiques, celle de LEGO | `app/sources/shopify.py`, `app/sources/lego.py` |
+| les règles de tri et de regroupement | `app/normalise.py`, `app/index.py` |
+| le rythme des lectures | `app/synchro.py` |
 
-## Versions
-
-Construit de la v3.0.0 à la v3.4 (connecteurs, index, onglet de recherche, synchronisation, LEGO officiel, dimensions, logos, prix du jour dans la sélection) ; le détail de chaque version est dans le CHANGELOG.
+Chaque seuil est expliqué dans le code, à côté de la règle. Les autres parties du service (photos, alertes, surveillance) : [Le service, partie par partie](service.md).
