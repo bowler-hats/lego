@@ -53,7 +53,7 @@ Les tests indépendants et verdicts des 32 sets restent attachés à leur set. S
 - Résultat, colonnes triables : photo ; set (nom, logo, marque, numéro, type de briques, thèmes) ; taille ; pièces ; prix ; avis (verdict des testeurs, sinon nombre de tests) ; ajout à la sélection. La Sélection a les mêmes colonnes, plus le statut.
 - Conventions de toutes les vues (validées par le mainteneur le 23/11/2026) : un clic sur une ligne ouvre la fiche ; seule la fiche mène à une boutique (« Voir chez … », nom de la boutique sur chaque offre) ; même bloc de prix partout (prix port compris, puis prix et port, puis boutique et délai, puis pastilles) ; une couleur, un sens (vert bon pour acheter, orange à vérifier, gris neutre, rouge fait renoncer) ; une valeur absente ne s'affiche pas, et un prix sans port connu est dit « hors port ».
 - Fiche : pièces, dimensions, type de briques ; offres relues en direct, chacune avec le bloc de prix, la courbe des prix relevés et la date du relevé ; tests ; pour un produit de la sélection, son statut, sa modification et son retrait.
-- Photos : liens vers les sources, vérifiés en continu par le service ; photo introuvable remplacée par la suivante du set (README, « Photos des sets »).
+- Photos : liens vers les sources, vérifiés en continu par le service ; photo introuvable remplacée par la suivante du set ([service.md](service.md#photos-des-sets)).
 - Logos : icônes des sites des marques récupérées par le service dans son dossier de données (rien dans le dépôt) ; pastille aux initiales sinon.
 
 ## Suivi et santé
