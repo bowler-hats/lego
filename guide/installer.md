@@ -2,11 +2,11 @@
 
 [Tout le mode d'emploi](README.md)
 
-Il faut une machine avec Docker, allumée en permanence si l'on veut les prix du jour et les alertes.
+Il faut une machine avec Docker (le logiciel qui fait tourner le Carnet dans une boîte isolée, un « conteneur »), allumée en permanence si l'on veut les prix du jour et les alertes.
 
 ## Installer
 
-1. Télécharger `docker-compose.yml` et `env.example`, joints à la dernière [version](https://github.com/bowler-hats/lego/releases), dans un même dossier. Copier `env.example` en `.env`.
+1. Télécharger `docker-compose.yml` et `env.example`, joints à la dernière [version](https://github.com/bowler-hats/lego/releases), dans un même dossier. Copier `env.example` en `.env`. Autre choix : `compose.yaml` et `.env.example` du dépôt.
 2. Créer un compte. La commande demande un nom et un mot de passe (10 caractères au moins), et rend une ligne `nom=empreinte` :
 
    ```sh
@@ -39,22 +39,16 @@ Sur Internet : seulement derrière un reverse proxy en HTTPS (le serveur placé 
 
 ## Mettre à jour
 
+Le « compose » est le fichier qui dit à Docker quoi lancer.
+
 | Le compose employé | Prendre une nouvelle version | Revenir en arrière |
 |---|---|---|
 | joint à une version | le remplacer par celui de la nouvelle, puis `docker compose up -d` | remettre celui de l'ancienne |
-| celui de la branche `deploy`, suivie par un outil comme Dockhand | rien : la branche avance à chaque version | attendre une version qui annule le changement |
+| celui de la branche `deploy` du dépôt, que suit un outil de déploiement comme Dockhand | rien : la branche avance à chaque version | attendre une version qui annule le changement |
 | `compose.yaml` du dépôt | `docker compose pull`, puis `docker compose up -d` | `IMAGE_TAG=<ancienne version>` dans `.env` |
 
 Les deux premiers portent des images figées par leur empreinte (qui désigne une image exacte) : `IMAGE_TAG` et `SIGNAL_IMAGE_TAG` n'y ont aucun effet.
 
 Avec le `compose.yaml` du dépôt, `IMAGE_TAG` choisit ce qu'on suit : `latest` (toutes les versions), `3` ou `3.21` (cette série), `3.21.4` (figé). Les étiquettes `latest`, `3` et `3.21` ne reculent jamais.
 
-## Vérifier l'image
-
-L'image `ghcr.io/bowler-hats/lego` (amd64 et arm64) porte la liste de ses composants et la preuve de son origine :
-
-```sh
-gh attestation verify oci://ghcr.io/bowler-hats/lego:X.Y.Z --repo bowler-hats/lego --signer-repo bowler-hats/.github
-```
-
-C'est le workflow partagé de l'organisation qui signe, d'où `--signer-repo`.
+Vérifier l'origine de l'image : [Développer et publier](../docs/developper.md#vérifier-limage).

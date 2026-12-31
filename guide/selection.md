@@ -18,11 +18,13 @@ Cliquer sur une ligne ouvre la fiche, où l'on peut modifier ou retirer le set.
 - **en baisse** ou **en hausse : … à l'ajout** : le prix a bougé depuis que le set est dans la liste.
 - **moins cher ailleurs** : une autre boutique le vend moins cher.
 
-Avec le service, les prix de la sélection sont relus toutes les heures ; ces changements peuvent [envoyer une alerte](alertes.md).
+Avec le service, les prix de la sélection sont relus toutes les heures ([sauf LEGO officiel](catalogue.md#lego-officiel)) ; ces changements peuvent [envoyer une alerte](alertes.md).
 
 ## Garder la surprise
 
 Un set « Acheté » quitte la liste ; « Afficher les achetés » le ramène. Avec le service, les comptes écrits dans `ACHATS_MASQUES_POUR` ne voient **jamais** un set acheté, même avec ce bouton. Exemple : `ACHATS_MASQUES_POUR=bob`.
+
+**Avant l'achat, rien n'est caché** : tous les comptes voient les sets « Idée » et « Retenu », et les alertes les nomment. Pour une vraie surprise, ne pas donner de compte à la personne, ou tenir la liste dans la page autonome.
 
 ## La partager
 

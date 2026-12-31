@@ -21,7 +21,7 @@ Les messages partent au nom du titulaire du compte relié : son propre télépho
    ssh -L 8081:127.0.0.1:8081 <machine>
    ```
 
-   puis ouvrir `http://127.0.0.1:8081/v1/qrcodelink?device_name=Carnet%20de%20briques`. Un QR code s'affiche. (8081 est le port de départ ; il se change par `PORT_SIGNAL`.)
+   `<machine>` est celle du Carnet. Laisser ce terminal ouvert jusqu'à la fin, puis ouvrir `http://127.0.0.1:8081/v1/qrcodelink?device_name=Carnet%20de%20briques`. Un QR code s'affiche. (8081 est le port de départ ; il se change par `PORT_SIGNAL`.)
 3. Dans Signal, sur le téléphone : Réglages, Appareils reliés, « + », et scanner le QR code.
 4. Créer dans Signal le groupe qui recevra les alertes, puis lire son identifiant :
 
@@ -33,7 +33,7 @@ Les messages partent au nom du titulaire du compte relié : son propre télépho
 5. Mettre ce groupe dans `ALERTES`, redémarrer, puis « Envoyer un essai » dans la page Synchronisation :
 
    ```sh
-   ALERTES=alice=signal:group.…;bob=signal:group.…,courriel:bob@example.com
+   ALERTES=alice=signal:group.…;chloe=signal:group.…,courriel:chloe@example.com
    ```
 
 ## Si le téléphone refuse
@@ -44,7 +44,7 @@ Les messages partent au nom du titulaire du compte relié : son propre télépho
 
 - Signal retire un appareil resté 30 jours sans connexion. Le conteneur se connecte toutes les 6 heures : rien à faire tant qu'il tourne.
 - L'image doit suivre les changements de Signal. Elle avance avec les versions du Carnet ; un `SIGNAL_IMAGE_TAG` écrit à la main se met à jour à la main, au moins tous les trois mois.
-- Les clés de l'appareil relié **donnent accès au compte Signal**. Elles sont dans un volume Docker. Pour un dossier à la place, jamais dans celui des données, que le service voit :
+- Les clés de l'appareil relié **donnent accès au compte Signal**. Elles sont dans un volume, un espace que Docker gère lui-même. Pour un dossier à la place, jamais dans celui des données, que le service voit :
 
   ```sh
   sudo mkdir -p /docker/lego/signal && sudo chown 1000:1000 /docker/lego/signal

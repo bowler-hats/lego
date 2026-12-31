@@ -11,7 +11,7 @@ Les sets pour adultes se vendent dans beaucoup de boutiques, sous des marques so
 ## Ce qu'il fait
 
 - [Chercher un set](guide/chercher.md) par thème, marque, type de briques, prix et taille, et voir l'historique de ses prix.
-- [Tenir une sélection de cadeaux](guide/selection.md) à plusieurs, sans gâcher la surprise.
+- [Tenir une sélection de cadeaux](guide/selection.md) à plusieurs, achats masqués aux comptes choisis.
 - [Juger une marque ou une boutique](guide/marques-et-boutiques.md) avant de commander.
 - [Être prévenu](guide/alertes.md) d'une baisse de prix, d'une rupture ou d'un retour en vente, par courriel ou Signal.
 
@@ -21,8 +21,8 @@ Le plus simple, sans rien installer : la **page autonome**, un fichier HTML join
 
 | | Page autonome | Service |
 |---|---|---|
-| Forme | un fichier HTML | un conteneur Docker |
-| Catalogue | 34 sets choisis, prix du 19/11/2026 | tous les sets des boutiques lues (environ 900), prix relus chaque jour |
+| Forme | un fichier HTML | un programme qui tourne en permanence, dans Docker |
+| Catalogue | 34 sets choisis, prix du 19/11/2026 | tous les sets des boutiques lues (environ 700, ou 900 avec le LEGO officiel), prix relus chaque jour |
 | Sélection | gardée dans le navigateur | partagée entre les comptes |
 | Alertes | non | courriel ou Signal |
 
@@ -36,13 +36,13 @@ docker compose up -d
 
 Le Carnet répond sur `http://127.0.0.1:8080`, depuis la machine elle-même. L'ouvrir ailleurs, et tous les réglages : [installer le service](guide/installer.md). Relier Signal : [recevoir les alertes sur Signal](guide/signal.md).
 
-**Mises à jour** : reprendre le compose de la nouvelle version ; [autres façons](guide/installer.md#mettre-à-jour).
+**Mises à jour** : reprendre le fichier `docker-compose.yml` de la nouvelle version ; [autres façons](guide/installer.md#mettre-à-jour).
 
 ## À savoir
 
 - Le service lit les sites des boutiques, une requête par seconde au plus vers chacun.
-- Les photos s'affichent depuis le site qui les publie : votre navigateur les y demande.
-- Le LEGO officiel n'est lu chez BricksValue [qu'avec leur accord écrit](guide/catalogue.md#lego-officiel) ; cette source est éteinte au départ.
+- Les photos s'affichent depuis le site qui les publie : votre navigateur les y demande. Ce dépôt n'en contient aucune ; le service en garde une copie pour ses seuls comptes.
+- Le LEGO officiel n'est lu chez BricksValue [qu'avec leur accord écrit](guide/catalogue.md#lego-officiel) ; cette source est éteinte au départ, et 12 sets LEGO gardent alors leur prix du 19/11/2026.
 - Prix et disponibilités sont à vérifier sur le site avant d'acheter.
 
 ## Comment c'est fait

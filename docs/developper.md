@@ -22,3 +22,13 @@ Après la fusion, le workflow `release` publie la version par les workflows part
 Le workflow `scan` passe Trivy sur l'image de la dernière version chaque semaine. Mises à jour des dépendances : Renovate (`renovate.json`).
 
 Polices embarquées (`web/polices/`) : Inter, Space Grotesk et JetBrains Mono. Elles sont servies par le service : aucune requête vers Google.
+
+## Vérifier l'image
+
+L'image `ghcr.io/bowler-hats/lego` (amd64 et arm64) porte la liste de ses composants et la preuve de son origine :
+
+```sh
+gh attestation verify oci://ghcr.io/bowler-hats/lego:X.Y.Z --repo bowler-hats/lego --signer-repo bowler-hats/.github
+```
+
+C'est le workflow partagé de l'organisation qui signe, d'où `--signer-repo`.

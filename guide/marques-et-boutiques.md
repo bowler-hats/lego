@@ -11,9 +11,9 @@
 | Verdict | Sens |
 |---|---|
 | Référence | LEGO officiel, auquel les autres sont comparées |
-| Favorable | aucun site ne la juge nettement en retrait |
+| Favorable | aucun site ne la juge, dans l'ensemble, nettement en retrait |
 | Partagé | les sites ne sont pas d'accord |
-| Défavorable | aucun site ne la juge proche du LEGO officiel |
+| Défavorable | aucun site ne la juge, dans l'ensemble, proche du LEGO officiel |
 | Un seul site, Peu de sources | trop peu d'avis pour conclure |
 
 Le bouton des sources déplie chaque constat avec son lien et sa date. Ces constats ont été relevés le 21/11/2026 et ne se mettent pas à jour seuls.
@@ -29,8 +29,9 @@ La page Boutiques dit d'où vient l'envoi, le délai, la douane, la boîte d'ori
 | Vendeur européen | taxes comprises, pas de douane, 14 jours pour se rétracter |
 | Stock en Europe | vendeur chinois : pas de douane, mais service après-vente en Chine |
 | Envoi de Chine | frais d'importation possibles ; payer par PayPal |
+| Pièces détachées | vend des briques à l'unité, pas des sets |
 
-« Sans douane » cache les boutiques où des frais d'importation sont possibles.
+« Sans douane » ne garde que les boutiques où il n'y en a pas : celles dont l'origine n'est pas connue sont cachées aussi.
 
 | Fiabilité | Sens |
 |---|---|

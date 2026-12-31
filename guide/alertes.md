@@ -10,7 +10,7 @@ Le service regarde chaque heure les sets de la sélection et envoie un message q
 | Offre moins chère ailleurs | même écart |
 | Rupture, retour en vente, retrait annoncé | dès qu'il le voit |
 
-Un set « Acheté », ou au prix saisi à la main, n'envoie rien. Le premier passage sert de point de départ : il n'envoie rien.
+Un set « Acheté », ou au prix saisi à la main, n'envoie rien. Tous les comptes de `ALERTES` reçoivent les mêmes alertes : ne pas y mettre [la personne à surprendre](selection.md#garder-la-surprise). Le premier passage sert de point de départ : il n'envoie rien.
 
 ## Par courriel
 
@@ -35,7 +35,7 @@ Une mise en place, une fois : [recevoir les alertes sur Signal](signal.md).
 Les comptes se séparent par « ; », les canaux d'un compte par « , » :
 
 ```sh
-ALERTES=alice=signal:group.abc;bob=signal:group.abc,courriel:bob@example.com
+ALERTES=alice=signal:group.abc;chloe=signal:group.abc,courriel:chloe@example.com
 ```
 
 Deux comptes dans le même groupe Signal : chaque message n'y arrive qu'une fois.

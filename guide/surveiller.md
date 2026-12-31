@@ -26,7 +26,7 @@ ALERTES_SERVICE=courriel:admin@example.com
 | Rétabli | c'est revenu |
 | Points à vérifier | une boutique donne nettement moins de sets ou de dimensions que d'habitude, des fiches LEGO officiel sont en erreur, ou un prix de livraison a changé sur le site d'une boutique |
 
-Chaque point n'est envoyé qu'une fois et s'affiche aussi dans la page. Les seuils : [Surveillance](../docs/service.md#surveillance). Pour un outil de surveillance, l'adresse `/api/sante` répond 503 quand le service est dégradé.
+Chaque point n'est envoyé qu'une fois et s'affiche aussi dans la page. Les seuils : [Surveillance](../docs/service.md#surveillance). Pour un outil de surveillance, l'adresse `/api/sante` répond par l'erreur 503 quand le service est dégradé.
 
 ## Sauvegarder
 
@@ -38,6 +38,8 @@ Le service garde 14 copies de la sélection, une par jour, dans `sauvegardes/`. 
 
 ```sh
 docker compose stop carnet-briques
-cp donnees/sauvegardes/selection-2026-12-24.json donnees/selection.json
+sudo cp donnees/sauvegardes/selection-2026-12-24.json donnees/selection.json
 docker compose start carnet-briques
 ```
+
+Remplacer `donnees` par votre `DOSSIER_DONNEES` s'il a été changé, et la date par une de celles du dossier.

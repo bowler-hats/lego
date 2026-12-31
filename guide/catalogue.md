@@ -7,7 +7,7 @@
 | Quoi | Quand |
 |---|---|
 | Catalogue des boutiques | chaque jour à 6 h |
-| Prix des sets de la sélection | chaque heure |
+| Prix des sets de la sélection | chaque heure, sauf [LEGO officiel](#lego-officiel) |
 | Un set précis | tout de suite, par « Relire les prix » dans sa fiche |
 | Tout le catalogue | tout de suite, par « Synchroniser » dans la page Synchronisation |
 
@@ -32,6 +32,8 @@ Une lecture manquée, machine éteinte par exemple, est rattrapée une minute ap
 `SOURCES` remplace la liste : y écrire toutes celles qu'on veut, séparées par des virgules. Une boutique en échec n'arrête pas les autres.
 
 ## LEGO officiel
+
+Tant que BricksValue est éteint, 12 sets LEGO.com sont affichés avec leur prix du 19/11/2026, jamais relu. Allumé, il est relu après chaque publication de BricksValue, une fois par jour.
 
 Les conditions de BricksValue interdisent la lecture automatique sans leur accord écrit. L'obtenir d'abord, puis : `SOURCES=kbs,bausteinreich,mouldkingcorp,bricksvalue`. L'accord donné à ce projet le 20/11/2026, pour un usage non commercial et raisonnable, est à redemander pour une autre installation.
 

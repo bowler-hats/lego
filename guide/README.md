@@ -27,4 +27,4 @@ flowchart LR
   A[Chercher<br/>un set] --> B[Ajouter :<br/>Idée] --> C[En parler :<br/>Retenu] --> D[Attendre<br/>l'alerte] --> E[Commander :<br/>Acheté]
 ```
 
-Alice cherche une voiture pour l'anniversaire de Bob : thème « Voitures », prix maximum 130 €. Elle ajoute deux sets, qui arrivent dans la Sélection comme « Idée ». Sa sœur, qui a son propre compte, en passe un à « Retenu ». Dix jours plus tard, un message dit que le prix a baissé de 12 €. Alice le commande, choisit « Acheté », et le set disparaît de la liste. Bob, dont le compte est de ceux à qui les achats sont cachés, ne le voit nulle part.
+Alice cherche une voiture pour l'anniversaire de Bob : thème « Voitures », prix maximum 150 €. Elle ajoute deux sets, qui arrivent dans la Sélection comme « Idée ». Sa sœur, qui a son propre compte, en passe un à « Retenu ». Dix jours plus tard, un message dit que le prix a baissé de 12 €. Alice le commande, choisit « Acheté », et le set disparaît de la liste. Bob, dont le compte est de ceux à qui les achats sont cachés, ne le voit plus une fois acheté ; [avant, il le voit comme tout le monde](selection.md#garder-la-surprise).

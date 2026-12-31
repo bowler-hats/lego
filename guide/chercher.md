@@ -28,7 +28,7 @@ Le grand chiffre est le meilleur prix, **port compris**. Dessous : prix du set e
 | **hors port** | le port vers la France n'est pas connu : il faudra l'ajouter |
 | **−20 %** en vert | remise annoncée par la boutique |
 | **−20 %** en gris | la boutique vendait déjà à ce prix, ou moins, dans les 30 jours avant la remise |
-| **Plus bas relevé** | pas vu moins cher ici, sur 7 jours de relevés au moins |
+| **Plus bas relevé** | moins cher que tout ce qui a été relevé dans les 30 jours d'avant (7 jours de relevés au moins) |
 | **Bientôt retiré** | la fin de vente du set est annoncée |
 
 ## Ouvrir la fiche
@@ -37,7 +37,7 @@ Un clic sur un set ouvre sa fiche : toutes les offres, de la meilleure à la moi
 
 Avec le service, la fiche montre aussi :
 
-- la courbe des prix relevés, sur 120 jours au plus ;
+- la courbe des prix relevés, sur 90 jours au plus ;
 - « plus bas sur N jours » et, pour une remise douteuse, « déjà … avant la remise » ;
 - « Relire les prix », pour les redemander aux boutiques tout de suite.
 
