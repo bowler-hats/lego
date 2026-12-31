@@ -2,6 +2,9 @@
 
 Newest version first. Each version: `## vX.Y.Z (YYYY-MM-DD)`, then two sentences.
 
+## v3.21.8 (2026-12-31)
+Les vignettes ne demandent une taille réduite qu'aux photos servies par cdn.shopify.com, reconnu au nom d'hôte exact et non plus à sa présence n'importe où dans l'adresse, un test que signalait l'analyse de code. Aucun changement visible.
+
 ## v3.21.7 (2026-12-29)
 L'exemple de réglages et le README ne présentent plus IMAGE_TAG et SIGNAL_IMAGE_TAG comme un moyen de changer ou de figer l'image d'un compose livré. Celui d'une version ou de la branche deploy porte déjà ses images, figées par empreinte : ces deux variables ne servent qu'avec le compose.yaml du dépôt.
 
