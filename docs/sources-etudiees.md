@@ -2,7 +2,7 @@
 
 Relevé des 20 au 23/11/2026, à refaire avant d'ajouter un site. Ceux qui sont lus : [Comment marche le moteur de recherche](moteur-de-recherche.md#1-lire).
 
-Il s'agit ici de leur catalogue et de leurs prix. Aucun blocage n'a été contourné. La page Boutiques lit à part quelques pages publiques (accueil, livraison) : [comment](service.md#boutiques).
+Il s'agit ici de leur catalogue et de leurs prix. Aucun blocage n'a été contourné. La page Boutiques lit à part quelques pages publiques (accueil, livraison) : [comment](boutiques-et-marques.md#boutiques).
 
 ## Sets neufs
 
@@ -20,11 +20,11 @@ Il s'agit ici de leur catalogue et de leurs prix. Aucun blocage n'a été contou
 
 ## Occasion
 
-Deux boutiques sont lues chaque jour, De BrickPlaats et Brickland : [ce qu'elles donnent](service.md#occasion). Les autres :
+Deux boutiques sont lues chaque jour, De BrickPlaats et Brickland : [ce qu'elles donnent](boutiques-et-marques.md#occasion). Les autres :
 
 | Site | Ce qui bloque | Suite |
 |---|---|---|
-| BrickLink, eBay | pages fermées aux robots ; service de données avec des clés | déjà écrit, [éteint sans clés](service.md#occasion) |
+| BrickLink, eBay | pages fermées aux robots ; service de données avec des clés | déjà écrit, [éteint sans clés](boutiques-et-marques.md#occasion) |
 | BrickOwl | données sur approbation ; refuse les adresses de centre de données | à réessayer depuis le serveur |
 | BrickEconomy | contrôle anti-robot ; donne une cote, pas des annonces ; 100 appels par jour avec l'abonnement Premium | non |
 | Leboncoin, Vinted, Rebuy, Catawiki, Cdiscount, Fnac | contrôle anti-robot | non |

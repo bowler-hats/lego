@@ -39,7 +39,7 @@ Les conditions de BricksValue interdisent la lecture automatique sans leur accor
 
 ## Occasion
 
-Le service relève aussi des prix d'occasion de LEGO officiel. **La page ne les affiche pas encore** : ils sont seulement dans les données (`/api/fiche`, « occasion »). Deux boutiques sont lues sans rien régler ; BrickLink et eBay demandent des clés, expliquées dans `.env`. Détail : [Occasion](../docs/service.md#occasion).
+Le service relève aussi des prix d'occasion de LEGO officiel. **La page ne les affiche pas encore** : ils sont seulement dans les données (`/api/fiche`, « occasion »). Deux boutiques sont lues sans rien régler ; BrickLink et eBay demandent des clés, expliquées dans `.env`. Détail : [Occasion](../docs/boutiques-et-marques.md#occasion).
 
 ## Corriger une erreur du catalogue
 
