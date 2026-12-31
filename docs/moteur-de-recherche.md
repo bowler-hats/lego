@@ -13,7 +13,7 @@ Pour qui veut comprendre ou modifier le moteur. Pour s'en servir : [Trouver un s
 | KBS, Bausteinreich, Mould King officiel | sets des marques alternatives : nom, prix, stock, photos | chaque jour ; les sets de la sélection, chaque heure |
 | BricksValue et Rebrickable, éteints au départ | sets LEGO de 500 pièces et plus, et leur prix chez les revendeurs français | BricksValue après chaque mise à jour du site, Rebrickable chaque jour |
 | Liste tenue à la main | 34 sets choisis, dont 12 LEGO au prix du 19/11/2026 | jamais relue ; une offre lue la remplace |
-| De BrickPlaats, Brickland | LEGO d'occasion | chaque jour ; [pas encore montré dans la page](service.md#occasion) |
+| De BrickPlaats, Brickland | LEGO d'occasion | chaque jour ; [pas encore montré dans la page](boutiques-et-marques.md#occasion) |
 
 - **Une boutique en panne n'arrête pas les autres** : ses offres précédentes restent affichées.
 - **Une page qui n'a pas changé n'est pas retéléchargée.**

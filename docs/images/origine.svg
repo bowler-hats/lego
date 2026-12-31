@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" width="600" height="470" role="img" aria-labelledby="origine-title origine-desc">
+  <title id="origine-title">D'où viennent les données de la page</title>
+  <desc id="origine-desc">Des LLM et des personnes ont préparé une fois les fichiers du dossier data. Chaque jour, les scripts du service lisent les boutiques, appliquent ces fichiers et préparent la page, sans LLM.</desc>
+  <!-- Édité à la main. Les attributs data-* portent ce que tests/test_schemas.py rejoue avec le code du service. -->
+  <style>
+    svg { --fond:#fff; --carte:#f3f7fb; --bande:#e3edf7; --trait:#b9cbdd; --encre:#0b2239; --doux:#4f6781; --lien:#0a5a92; --port:#8fb8d8; --bon:#17693b; --bonfond:#def2e6; --ia:#6b3fa0; --iafond:#efe6fa }
+    @media (prefers-color-scheme:dark) { svg { --fond:#071b2f; --carte:#0c2640; --bande:#14395d; --trait:#2f5478; --encre:#e9f2fb; --doux:#a3c0da; --lien:#7fd4ff; --port:#3f7ea6; --bon:#7be0a4; --bonfond:#12402f; --ia:#d0b3ff; --iafond:#35214f } }
+    text { font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:18px; fill:var(--encre) }
+    .t { font-size:20px; font-weight:600 } .n { fill:var(--lien); font-weight:700 } .g { font-weight:600 } .p { font-size:21px; font-weight:700 }
+    .d { fill:var(--doux); font-size:17px } .r { text-anchor:end } .m { text-anchor:middle } .b { fill:var(--bon) }
+    .c { fill:var(--carte); stroke:var(--trait); stroke-width:1.5 } .f { fill:none; stroke:var(--lien); stroke-width:3 } .k { fill:var(--bande) }
+    .ia { fill:var(--ia) } .pi { fill:var(--iafond); stroke:var(--ia); stroke-width:1.5 }
+  </style>
+  <defs><marker id="origine-fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--lien)"/></marker></defs>
+  <rect width="600" height="470" rx="14" style="fill:var(--fond)"/>
+
+  <text x="16" y="34" class="t">Une fois, en novembre 2026</text>
+  <rect class="pi" x="16" y="50" width="250" height="84" rx="10"/><text x="30" y="82" class="g ia">Un LLM prépare</text><text x="30" y="110" class="d">photos, avis, listes de mots</text>
+  <path class="f" d="M266 92h60" marker-end="url(#origine-fl)"/>
+  <rect class="pi" x="334" y="50" width="250" height="84" rx="10"/><text x="348" y="82" class="g">Fichiers <tspan class="ia">data/</tspan></text><text x="348" y="110" class="d">figés jusqu'à une reprise</text>
+
+  <path d="M16 166H584" style="stroke:var(--trait);stroke-width:2;stroke-dasharray:7 6"/>
+  <text x="16" y="204" class="t">Chaque jour, <tspan class="n">sans aucun LLM</tspan></text>
+  <rect class="c" x="16" y="222" width="250" height="84" rx="10"/><text x="30" y="254" class="g">Boutiques et sites</text><text x="30" y="282" class="d">prix, stock, nouveaux sets</text>
+  <path class="f" d="M459 134v80" marker-end="url(#origine-fl)"/>
+  <path class="f" d="M266 264h60" marker-end="url(#origine-fl)"/>
+  <rect class="c" x="334" y="222" width="250" height="84" rx="10"/><text x="348" y="254" class="g">Scripts du service</text><text x="348" y="282" class="d">trier, classer, comparer</text>
+  <path class="f" d="M459 306v52" marker-end="url(#origine-fl)"/>
+  <rect class="c" x="16" y="366" width="250" height="84" rx="10"/><text x="30" y="398" class="g">Une personne</text><text x="30" y="426" class="d">sélection, corrections</text>
+  <path class="f" d="M266 408h60" marker-end="url(#origine-fl)"/>
+  <rect class="k" x="334" y="366" width="250" height="84" rx="10"/><text x="348" y="398" class="g">La page</text><text x="348" y="426" class="d">ce qui s'affiche</text>
+</svg>
